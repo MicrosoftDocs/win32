@@ -8,7 +8,7 @@ ms.date: 05/31/2018
 
 # Multiple Render Targets (Direct3D 9)
 
-Multiple Render Targets (MRT) refers to the ability to render to multiple surfaces (see [**IDirect3D9Surface**](/windows/desktop/api)) with a single draw call. These surfaces can be created independently of each other. Render targets can be set using [**IDirect3DDevice9::SetRenderTarget**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-setrendertarget).
+Multiple Render Targets (MRT) refers to the ability to render to multiple surfaces (see [**IDirect3D9Surface**](/windows/win32/api/d3d9/nn-d3d9-idirect3dsurface9)) with a single draw call. These surfaces can be created independently of each other. Render targets can be set using [**IDirect3DDevice9::SetRenderTarget**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-setrendertarget).
 
 Multiple render targets have the following restrictions:
 

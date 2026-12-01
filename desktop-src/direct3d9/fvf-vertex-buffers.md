@@ -8,7 +8,7 @@ ms.date: 05/31/2018
 
 # FVF Vertex Buffers (Direct3D 9)
 
-Setting the FVF parameter of the [**IDirect3DDevice9::CreateVertexBuffer**](/windows/desktop/api) method to a nonzero value, which must be a valid FVF code, indicates that the buffer content is to be characterized by an FVF code. A vertex buffer that is created with an FVF code is referred to as an FVF vertex buffer. Some methods or uses of [**IDirect3DDevice9**](/windows/desktop/api) require FVF vertex buffers, and others require non-FVF vertex buffers. FVF vertex buffers are required as the destination vertex buffer argument for [**IDirect3DDevice9::ProcessVertices**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-processvertices).
+Setting the FVF parameter of the [**IDirect3DDevice9::CreateVertexBuffer**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-createvertexbuffer) method to a nonzero value, which must be a valid FVF code, indicates that the buffer content is to be characterized by an FVF code. A vertex buffer that is created with an FVF code is referred to as an FVF vertex buffer. Some methods or uses of [**IDirect3DDevice9**](/windows/win32/api/d3d9/nn-d3d9-idirect3ddevice9) require FVF vertex buffers, and others require non-FVF vertex buffers. FVF vertex buffers are required as the destination vertex buffer argument for [**IDirect3DDevice9::ProcessVertices**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-processvertices).
 
 FVF vertex buffers can be bound to a source data stream for any stream number.
 

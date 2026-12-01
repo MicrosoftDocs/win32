@@ -21,7 +21,7 @@ Texture coordinate transformations are useful for producing special effects whil
 
 ## Setting and Retrieving Texture Coordinate Transformations
 
-Like the matrices that your application uses for geometry, you set and retrieve texture coordinate transformations by calling the [**IDirect3DDevice9::SetTransform**](/windows/desktop/api) and [**IDirect3DDevice9::GetTransform**](/windows/desktop/api) methods. These methods accept the D3DTS\_TEXTURE0 through D3DTS\_TEXTURE7 members of the [**D3DTRANSFORMSTATETYPE**](./d3dtransformstatetype.md) enumerated type to identify the transformation matrices for texture stages 0 through 7, respectively.
+Like the matrices that your application uses for geometry, you set and retrieve texture coordinate transformations by calling the [**IDirect3DDevice9::SetTransform**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-settransform) and [**IDirect3DDevice9::GetTransform**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-gettransform) methods. These methods accept the D3DTS\_TEXTURE0 through D3DTS\_TEXTURE7 members of the [**D3DTRANSFORMSTATETYPE**](./d3dtransformstatetype.md) enumerated type to identify the transformation matrices for texture stages 0 through 7, respectively.
 
 The following code sets a matrix to apply to the texture coordinates for texture stage 0.
 

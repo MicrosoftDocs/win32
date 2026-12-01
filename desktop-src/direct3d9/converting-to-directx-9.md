@@ -46,7 +46,7 @@ HRESULT SetIndices(IDirect3DIndexBuffer9* pIndexData);
 
 ## CreateImageSurface Changes
 
-IDirect3DDevice8::CreateImageSurface was renamed [**CreateOffscreenPlainSurface**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-createoffscreenplainsurface). An additional parameter that takes a D3DPOOL type was added. D3DPOOL\_SCRATCH will return a surface that has identical characteristics to a surface created by IDirect3DDevice8::CreateImageSurface. D3DPOOL\_DEFAULT is the appropriate pool for use with [**StretchRect**](/windows/desktop/api) and [**ColorFill**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-colorfill).
+IDirect3DDevice8::CreateImageSurface was renamed [**CreateOffscreenPlainSurface**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-createoffscreenplainsurface). An additional parameter that takes a D3DPOOL type was added. D3DPOOL\_SCRATCH will return a surface that has identical characteristics to a surface created by IDirect3DDevice8::CreateImageSurface. D3DPOOL\_DEFAULT is the appropriate pool for use with [**StretchRect**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-stretchrect) and [**ColorFill**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-colorfill).
 
 ## D3DENUM\_NO\_WHQL\_LEVEL Changes
 
@@ -97,7 +97,7 @@ This method treats 565 and 555 as equivalent, and returns the correct version in
 
 ## Get/SetStreamSource Changes
 
-One parameter has been added to the [**GetStreamSource**](/windows/desktop/api) and [**SetStreamSource**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-setstreamsource) methods. The offset is the number of bytes between the beginning of the stream and the beginning of the vertex data. It is measured in bytes. This enables the pipeline to support stream offsets. To find out if the device supports stream offsets, see D3DDEVCAPS2\_STREAMOFFSET.
+One parameter has been added to the [**GetStreamSource**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-getstreamsource) and [**SetStreamSource**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-setstreamsource) methods. The offset is the number of bytes between the beginning of the stream and the beginning of the vertex data. It is measured in bytes. This enables the pipeline to support stream offsets. To find out if the device supports stream offsets, see D3DDEVCAPS2\_STREAMOFFSET.
 
 
 ```
@@ -116,7 +116,7 @@ Previously, there was only the D3DMULTISAMPLE\_TYPE enumeration. Direct3D 9 reta
 
 An application should choose how many maskable samples it requires, and then consult pQualityLevels. If nonzero, this value indicates the number of quality levels the application can pass to the various creation functions through MultiSampleQuality. Because drivers expose all their multisample schemes as quality levels at D3DMULTISAMPLE\_NONMASKABLE, you can enumerate all available multisampling schemes through this one type if your application does not need to mask samples.
 
-The D3DPRASTERCAPS\_STRETCHBLTMULTISAMPLE caps bit has been retired. This bit used to mean that the multisampling method did not support write masks, and could not be toggled on and off between [**BeginScene**](/windows/desktop/api) and [**EndScene**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-endscene). Such nonmaskable methods are now exposed through D3DMULTISAMPLE\_NONMASKABLE.
+The D3DPRASTERCAPS\_STRETCHBLTMULTISAMPLE caps bit has been retired. This bit used to mean that the multisampling method did not support write masks, and could not be toggled on and off between [**BeginScene**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-beginscene) and [**EndScene**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-endscene). Such nonmaskable methods are now exposed through D3DMULTISAMPLE\_NONMASKABLE.
 
 
 ```
