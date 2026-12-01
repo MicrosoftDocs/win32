@@ -32,13 +32,13 @@ D3DXCreateTextureFromFile( d3dDevice, "tiger.bmp", &pTexture);
 
 
 
-The first parameter that [**D3DXCreateTextureFromFile**](d3dxcreatetexturefromfile.md) accepts is a pointer to an [**IDirect3DDevice9**](/windows/desktop/api) interface. The second parameter tells Direct3D the name of the file from which to load the texture. The third parameter takes the address of a pointer to an [**IDirect3DTexture9**](/windows/win32/api/d3d9helper/nn-d3d9helper-idirect3dtexture9) interface, representing the created texture object.
+The first parameter that [**D3DXCreateTextureFromFile**](d3dxcreatetexturefromfile.md) accepts is a pointer to an [**IDirect3DDevice9**](/windows/win32/api/d3d9/nn-d3d9-idirect3ddevice9) interface. The second parameter tells Direct3D the name of the file from which to load the texture. The third parameter takes the address of a pointer to an [**IDirect3DTexture9**](/windows/win32/api/d3d9helper/nn-d3d9helper-idirect3dtexture9) interface, representing the created texture object.
 
 ## Rendering with Texture Resources
 
 Direct3D supports multiple texture blending through the concept of texture stages. Each texture stage contains a texture and operations that can be performed on the texture. The textures in the texture stages form the set of current textures. For more information, see [Texture Blending (Direct3D 9)](texture-blending.md). The state of each texture is encapsulated in its texture stage.
 
-In a C++ application, the state of each texture must be set with the [**IDirect3DDevice9::SetTextureStageState**](/windows/desktop/api) method. Pass the stage number (0-7) as the value of the first parameter. Set the value of the second parameter to a member of the [**D3DTEXTURESTAGESTATETYPE**](./d3dtexturestagestatetype.md) enumerated type. The final parameter is the state value for the particular texture state.
+In a C++ application, the state of each texture must be set with the [**IDirect3DDevice9::SetTextureStageState**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-settexturestagestate) method. Pass the stage number (0-7) as the value of the first parameter. Set the value of the second parameter to a member of the [**D3DTEXTURESTAGESTATETYPE**](./d3dtexturestagestatetype.md) enumerated type. The final parameter is the state value for the particular texture state.
 
 Using texture interface pointers, your application can render a blend of up to eight textures. Set the current textures by invoking the [**IDirect3DDevice9::SetTexture**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-settexture) method. Direct3D blends all current textures onto the primitives that it renders.
 

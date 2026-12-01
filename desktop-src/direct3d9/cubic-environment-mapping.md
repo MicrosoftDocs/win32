@@ -26,7 +26,7 @@ Cube maps can be mipmapped. To create a mipmapped cube map, set the Levels param
 
 ![diagram of a mipmapped cube map with n mip levels](images/cubemap-mipped.png)
 
-Applications that create mipmapped cubic environment maps can access each face by calling the [**GetCubeMapSurface**](/windows/desktop/api) method. Start by setting the appropriate value from the [**D3DCUBEMAP\_FACES**](./d3dcubemap-faces.md) enumerated type, as discussed in [Creating Cubic Environment Map Surfaces (Direct3D 9)](creating-cubic-environment-map-surfaces.md). Next, select the level to retrieve by setting the **GetCubeMapSurface** level parameter to the mipmap level that you want. Remember that 0 corresponds with the top-level image.
+Applications that create mipmapped cubic environment maps can access each face by calling the [**GetCubeMapSurface**](/windows/win32/api/d3d9/nf-d3d9-idirect3dcubetexture9-getcubemapsurface) method. Start by setting the appropriate value from the [**D3DCUBEMAP\_FACES**](./d3dcubemap-faces.md) enumerated type, as discussed in [Creating Cubic Environment Map Surfaces (Direct3D 9)](creating-cubic-environment-map-surfaces.md). Next, select the level to retrieve by setting the **GetCubeMapSurface** level parameter to the mipmap level that you want. Remember that 0 corresponds with the top-level image.
 
 ## Texture Coordinates for Cubic Environment Maps
 

@@ -42,7 +42,7 @@ HRESULT SetTextureStageState(
 
 Type: **[**DWORD**](../winprog/windows-data-types.md)**
 
-The stage that the texture is assigned to. This is the index value in [**IDirect3DDevice9::SetTexture**](/windows/desktop/api) or [**IDirect3DDevice9::SetTextureStageState**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-settexturestagestate).
+The stage that the texture is assigned to. This is the index value in [**IDirect3DDevice9::SetTexture**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-settexture) or [**IDirect3DDevice9::SetTextureStageState**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-settexturestagestate).
 
 </dd> <dt>
 

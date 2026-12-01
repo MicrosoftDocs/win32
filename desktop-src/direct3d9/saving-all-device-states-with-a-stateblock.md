@@ -16,7 +16,7 @@ A state block can be used to capture all device states (see [State Blocks Save a
 -   Each vertex texture.
 -   Each displacement map texture.
 -   The current texture palette.
--   For each vertex stream: a pointer to the vertex buffer, each argument from [**IDirect3DDevice9::SetStreamSource**](/windows/desktop/api), and the divider (if any) from [**IDirect3DDevice9::SetStreamSourceFreq**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-setstreamsourcefreq).
+-   For each vertex stream: a pointer to the vertex buffer, each argument from [**IDirect3DDevice9::SetStreamSource**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-setstreamsource), and the divider (if any) from [**IDirect3DDevice9::SetStreamSourceFreq**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-setstreamsourcefreq).
 -   A pointer to the index buffer.
 -   The viewport.
 -   The scissors rectangle.

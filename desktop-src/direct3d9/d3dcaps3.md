@@ -38,12 +38,12 @@ Driver capability flags.
 <tr class="odd">
 <td>D3DCAPS3_COPY_TO_VIDMEM</td>
 <td>0x00000100L</td>
-<td>Device can accelerate a memory copy from system memory to local video memory. This cap guarantees that <a href="/windows/desktop/api"><strong>UpdateSurface</strong></a> and <a href="/windows/desktop/api"><strong>UpdateTexture</strong></a> calls will be hardware accelerated. If this cap is absent, these calls will succeed but will be slower.</td>
+<td>Device can accelerate a memory copy from system memory to local video memory. This cap guarantees that <a href="/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-updatesurface"><strong>UpdateSurface</strong></a> and <a href="/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-updatetexture"><strong>UpdateTexture</strong></a> calls will be hardware accelerated. If this cap is absent, these calls will succeed but will be slower.</td>
 </tr>
 <tr class="even">
 <td>D3DCAPS3_COPY_TO_SYSTEMMEM</td>
 <td>0x00000200L</td>
-<td>Device can accelerate a memory copy from local video memory to system memory. This cap guarantees that <a href="/windows/desktop/api"><strong>GetRenderTargetData</strong></a> calls will be hardware accelerated. If this cap is absent, this call will succeed but will be slower.</td>
+<td>Device can accelerate a memory copy from local video memory to system memory. This cap guarantees that <a href="/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-getrendertargetdata"><strong>GetRenderTargetData</strong></a> calls will be hardware accelerated. If this cap is absent, this call will succeed but will be slower.</td>
 </tr>
 <tr class="odd">
 <td>D3DCAPS3_DXVAHD</td>

@@ -14,7 +14,7 @@ A state block can be used to capture only vertex state (see [State Blocks Save a
 -   Vertex sampler state (see [Vertex Pipeline: Sampler State](#vertex-pipeline-sampler-state)).
 -   Vertex texture state (see [Vertex Pipeline: Texture State](#vertex-pipeline-texture-state)).
 -   The NPatch mode segments from [**IDirect3DDevice9::SetNPatchMode**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-setnpatchmode).
--   Each light from [**IDirect3DDevice9::SetLight**](/windows/desktop/api), as well as whether or not the light is enabled with [**IDirect3DDevice9::LightEnable**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-lightenable).
+-   Each light from [**IDirect3DDevice9::SetLight**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-setlight), as well as whether or not the light is enabled with [**IDirect3DDevice9::LightEnable**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-lightenable).
 -   The current vertex shader and each of the vertex shader constants.
 -   For each vertex stream, store the divider value from [**IDirect3DDevice9::SetStreamSourceFreq**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-setstreamsourcefreq).
 -   The current vertex declaration.
@@ -95,7 +95,7 @@ The following table includes all sampler states that set-up vertex state:
 
 ## Vertex Pipeline: Texture State
 
-Texture states control texture blending operations of the multi-texture blender. Use [**IDirect3DDevice9::SetTextureStageState**](/windows/desktop/api) to set-up texture states. Use [**IDirect3DDevice9::SetTexture**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-settexture) to associate a texture with a sampler stage.
+Texture states control texture blending operations of the multi-texture blender. Use [**IDirect3DDevice9::SetTextureStageState**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-settexturestagestate) to set-up texture states. Use [**IDirect3DDevice9::SetTexture**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-settexture) to associate a texture with a sampler stage.
 
 The following table includes all the texture states that set-up vertex state:
 
