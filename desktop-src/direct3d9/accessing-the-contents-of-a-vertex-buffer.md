@@ -60,7 +60,7 @@ Use the total vertex stride to increment and decrement the memory pointer as nee
 
 ## Retrieving Vertex Buffer Descriptions
 
-You can retrieve information about a vertex buffer by calling the [**IDirect3DVertexBuffer9::GetDesc**](/windows/desktop/api) method. This method fills the members of the [**D3DVERTEXBUFFER\_DESC**](d3dvertexbuffer-desc.md) structure with information about the vertex buffer.
+You can retrieve information about a vertex buffer by calling the [**IDirect3DVertexBuffer9::GetDesc**](/windows/win32/api/d3d9/nf-d3d9-idirect3dvertexbuffer9-getdesc) method. This method fills the members of the [**D3DVERTEXBUFFER\_DESC**](d3dvertexbuffer-desc.md) structure with information about the vertex buffer.
 
 ## Related topics
 

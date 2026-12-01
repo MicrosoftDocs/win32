@@ -16,7 +16,7 @@ An additional sampler stage is present in the early part of the vertex pipe, as 
 
 ![diagram of the sampler stage in the vertex pipe](images/tessellatordx9.png)
 
-The displacement map sampler state can be set by the [**SetSamplerState**](/windows/desktop/api) using stage number 256, which is a new stage number. The displacement map texture is set by [**SetTexture**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-settexture).
+The displacement map sampler state can be set by the [**SetSamplerState**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-setsamplerstate) using stage number 256, which is a new stage number. The displacement map texture is set by [**SetTexture**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-settexture).
 
 The map can be presampled or not, which means that it can be ordered in a way that enables the lookup of the displacement values without filtering.
 

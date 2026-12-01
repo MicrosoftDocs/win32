@@ -10,7 +10,7 @@ ms.date: 05/31/2018
 
 Applications associate a blending stage with each texture in the set of current textures. Direct3D evaluates each blending stage in order, beginning with the first texture in the set and ending with the eighth.
 
-Direct3D applies the information from each texture in the set of current textures to the blending stage that is associated with it. Applications control what information from a texture stage is used by calling [**IDirect3DDevice9::SetTextureStageState**](/windows/desktop/api). You can set separate operations for the color and alpha channels, and each operation uses two arguments. Specify color channel operations by using the D3DTSS\_COLOROP stage state; specify alpha operations by using D3DTSS\_ALPHAOP. Both stage states use values from the [**D3DTEXTUREOP**](./d3dtextureop.md) enumerated type.
+Direct3D applies the information from each texture in the set of current textures to the blending stage that is associated with it. Applications control what information from a texture stage is used by calling [**IDirect3DDevice9::SetTextureStageState**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-settexturestagestate). You can set separate operations for the color and alpha channels, and each operation uses two arguments. Specify color channel operations by using the D3DTSS\_COLOROP stage state; specify alpha operations by using D3DTSS\_ALPHAOP. Both stage states use values from the [**D3DTEXTUREOP**](./d3dtextureop.md) enumerated type.
 
 Texture blending arguments use the D3DTSS\_COLORARG1, D3DTSS\_COLORARG2, D3DTSS\_ALPHARG1, and D3DTSS\_ALPHARG2 members of the [**D3DTEXTURESTAGESTATETYPE**](./d3dtexturestagestatetype.md) enumerated type. The corresponding argument values are identified using [D3DTA](d3dta.md).
 

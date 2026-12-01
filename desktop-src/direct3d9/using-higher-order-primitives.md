@@ -40,7 +40,7 @@ Direct3D 9 supports two types of higher-order primitives, or patches. These are 
 You can use the following methods to draw patches.
 
 -   [**IDirect3DDevice9::DrawRectPatch**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-drawrectpatch). To better understand how the patch data is referenced in the vertex buffer, see [**D3DRECTPATCH\_INFO**](d3drectpatch-info.md).
--   [**IDirect3DDevice9::DrawTriPatch**](/windows/desktop/api). To better understand how the patch data is referenced in the vertex buffer, see [**D3DTRIPATCH\_INFO**](d3dtripatch-info.md).
+-   [**IDirect3DDevice9::DrawTriPatch**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-drawtripatch). To better understand how the patch data is referenced in the vertex buffer, see [**D3DTRIPATCH\_INFO**](d3dtripatch-info.md).
 
 [**IDirect3DDevice9::DrawRectPatch**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-drawrectpatch) draws a rectangular high-order patch specified by the pRectPatchInfo parameter using the currently set streams. The Handle parameter is used to associate the patch with a handle, so that the next time the patch is drawn, there is no need to respecify pRectPatchInfo. This makes it possible to precompute and cache forward difference coefficients or other information, which in turn enables subsequent calls to **IDirect3DDevice9::DrawRectPatch** using the same handle to run efficiently.
 
@@ -50,7 +50,7 @@ For dynamic patches, the patch data changes for every rendering of the patch, so
 
 By respecifying pRectPatchInfo for the same handle, the application can overwrite the previously cached information.
 
-[**IDirect3DDevice9::DrawTriPatch**](/windows/desktop/api) is similar to [**IDirect3DDevice9::DrawRectPatch**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-drawrectpatch) except that it draws a triangular high-order patch.
+[**IDirect3DDevice9::DrawTriPatch**](/windows/win32/api/d3d9/nf-d3d9-idirect3ddevice9-drawtripatch) is similar to [**IDirect3DDevice9::DrawRectPatch**](/windows/win32/api/d3d9helper/nf-d3d9helper-idirect3ddevice9-drawrectpatch) except that it draws a triangular high-order patch.
 
 ## Generating Normals and Texture Coordinates
 
