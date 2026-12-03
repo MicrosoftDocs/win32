@@ -3,7 +3,7 @@ title: Windows Advanced Rasterization Platform (WARP) Guide
 description: This article describes Windows Advanced Rasterization Platform (WARP) and the following aspects of WARP.
 ms.assetid: C40A96EB-64AA-46EB-85A9-7C996ABC8BFE
 ms.topic: concept-article
-ms.date: 05/31/2018
+ms.date: 12/02/2026
 ---
 
 # Windows Advanced Rasterization Platform (WARP) Guide
@@ -112,11 +112,15 @@ Direct3D 10, 10.1, and 11 components can use an additional driver type that you 
 
 Direct3D 9 and older components can only run on WARP when the Microsoft Basic Display Adapter is present, meaning that no GPU is present in the system.
 
-Because WARP uses the same software interface to Direct3D as the reference rasterizer does, any Direct3D application that can support running with the reference rasterizer can be tested by using WARP. To use WARP, rename D3d10warp.dll to D3d10ref.dll and place it in the same folder as the sample or application. Next, when you switch to ref, you will see WARP rendering.
+Because WARP uses the same software interface to Direct3D as the reference rasterizer does, any Direct3D application that can support running with the reference rasterizer can be tested by using WARP. For legacy reference-rasterizer testing, rename D3d10warp.dll to D3d10ref.dll and place it in the same folder as the sample or application. Next, when you switch to ref, you will see WARP rendering. These steps aren't the deployment method for the NuGet redistributable described below.
 
 If you rename WARP to D3d10ref.dll and place it in C:\\Program Files (x86)\\Microsoft DirectX SDK (June 2010)\\Samples\\C++\\Direct3D\\Bin\\x86, you can run all the DirectX samples against WARP, either by clicking the "Toggle Ref" button in the sample, or by running the sample with /ref specified on the command line.
 
-WARP binaries are available for developers to use for testing from [NuGet.org](https://www.nuget.org/packages/Microsoft.Direct3D.WARP). These DLLs are available for developers or end users to try out changes or improvements to WARP without having to fully update your Windows operating system. Note that these DLLs cannot be redistributed, as there is no guarantee that future versions of Windows will maintain compatibility with them for use with Microsoft Basic Render Adapter. To use them, simply place D3d10warp.dll next to your application .exe file.
+The [Microsoft.Direct3D.WARP NuGet package](https://www.nuget.org/packages/Microsoft.Direct3D.WARP) provides newer WARP binaries for development and testing. Version 1.0.23 is the first release licensed for redistribution with end-user Windows applications. Only release builds licensed for redistribution can be shipped; preview builds are for development and testing. Review the package license and distributable files list.
+
+To deploy the redistributable DLL, place `d3d10warp.dll` in a separate directory from the application executable, such as a `WARP` subdirectory. Don't replace the Windows system DLL or redistribute the PDB. Load the DLL explicitly by full path before initializing Direct3D resources. The NuGet targets copy the DLL into a `WARP` subdirectory of the project output.
+
+The DLL must match the execution environment's architecture and be strictly newer than the WARP DLL included with Windows. For example, an x64 DLL can't be used on ARM64 Windows, even in an emulated x64 process. Developer Mode can bypass the location and version checks for testing, but not the architecture requirement; don't rely on those exceptions in deployed applications. If loading fails, attempt normal WARP device creation and check its result separately. Test device creation, rendering, and fallback before deployment. For details, see the [package README](https://www.nuget.org/packages/Microsoft.Direct3D.WARP) and the [WARP redistribution announcement](https://devblogs.microsoft.com/directx/warp-is-now-redistributable-with-your-windows-applications/).
 
 ## Recommended Application Types for WARP
 
