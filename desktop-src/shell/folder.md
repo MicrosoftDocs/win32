@@ -4,6 +4,7 @@ ms.assetid: 'f1e82c61-205e-47c8-bc7c-6a52410a672e'
 title: Folder object (Shldisp.h)
 ms.topic: reference
 ms.date: 05/31/2018
+no-loc: [Folder, CopyHere, GetDetailsOf, Items, MoveHere, NewFolder, ParseName, Application, Parent, ParentFolder, Title, FolderItem, FolderItems]
 topic_type: 
 - APIRef
 - kbSyntax
