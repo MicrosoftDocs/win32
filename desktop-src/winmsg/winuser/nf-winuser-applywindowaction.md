@@ -4,7 +4,7 @@ description: Applies changes described by a WINDOW_ACTION to a top level window.
 tech.root: winmsg
 title: ApplyWindowAction function
 ms.topic: reference
-ms.date: 3/22/2025
+ms.date: 12/04/2026
 req.lib: 
 req.dll: User32.dll
 topic_type:
@@ -63,16 +63,6 @@ If the function succeeds, the return value is nonzero.
 If the function fails, the return value is zero. To get extended error
 information, call
 [GetLastError](/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror).
-
-
-## Limited Access Feature (LAF) approval
-
-> [!IMPORTANT]
-> The API ApplyWindowAction is a Limited Access Feature (see
-[LimitedAccessFeatures class](/uwp/api/windows.applicationmodel.limitedaccessfeatures))
-. For more information or to request an unlock token, please use the
-[LAF Access Token Request Form](https://go.microsoft.com/fwlink/?linkid=2271232&clcid=0x409)
-and select 'Remote App Windowing APIs' from the drop down.
 
 ## Remarks
 
