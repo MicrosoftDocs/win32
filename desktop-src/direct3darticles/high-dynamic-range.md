@@ -3,7 +3,7 @@ title: Use DirectX with Advanced Color on high/standard dynamic range displays
 description: This topic shows how to use DirectX with Advanced Color scenarios&mdash;including high dynamic range, wide color gamut with automatic system color management, and high bit-depth.
 ms.assetid: 
 ms.topic: concept-article
-ms.date: 10/10/2022
+ms.date: 12/07/2026
 ---
 
 # Use DirectX with Advanced Color on high/standard dynamic range displays
@@ -193,10 +193,12 @@ Windows 10 supports an enormous range of Advanced Color-capable displays, from p
 
 Windows 10 provides control over HDR and Advanced Color capabilities to the user. Your app must detect the current display's configuration, and respond dynamically to any changes in capability. That could occur for many reasons, for example, because the user enabled or disabled a feature, or moved the app between different displays, or the system's power state changed.
 
+For game-specific recommendations and a test checklist covering docking, monitor changes, and HDR transitions, see [Handling display changes in Windows games](handle-display-changes-in-games.md).
+
 ### Option 1: AdvancedColorInfo
 
 > [!NOTE]
-> The [**AdvancedColorInfo**](/uwp/api/windows.graphics.display.advancedcolorinfo) Windows Runtime API is usable independently of the rendering API, supports Advanced Color for SDR displays, and uses events to signal when capabilities change. However, it's available only for Universal Windows Platform (UWP) apps; desktop apps (which don't have a [**CoreWindow**](/uwp/api/Windows.UI.Core.CoreWindow)) can't use it. For more info, see [Windows Runtime APIs not supported in desktop apps](/windows/apps/desktop/modernize/desktop-to-uwp-supported-api).
+> Display information and Advanced Color capability-change notifications are available to both desktop and Universal Windows Platform (UWP) apps, independently of the rendering API. Desktop apps can use the Windows App SDK [`Microsoft.Graphics.Display.DisplayInformation`](/windows/windows-app-sdk/api/winrt/microsoft.graphics.display.displayinformation) class to obtain [`DisplayAdvancedColorInfo`](/windows/windows-app-sdk/api/winrt/microsoft.graphics.display.displayadvancedcolorinfo) and subscribe to `AdvancedColorInfoChanged`. Use `CreateForWindowId` or `CreateForDisplayId` on a thread with a running `DispatcherQueue`; a `CoreWindow` isn't required. The Windows Runtime examples below use [`Windows.Graphics.Display.DisplayInformation`](/uwp/api/windows.graphics.display.displayinformation) and [`AdvancedColorInfo`](/uwp/api/windows.graphics.display.advancedcolorinfo); the Windows App SDK exposes corresponding Advanced Color properties and notifications.
 
 First, obtain an instance of **AdvancedColorInfo** from [**DisplayInformation::GetAdvancedColorInfo**](/uwp/api/windows.graphics.display.displayinformation.getadvancedcolorinfo).
 
@@ -221,7 +223,7 @@ Handle that event by obtaining a new instance of **AdvancedColorInfo**, and chec
 > [!NOTE]
 > The DirectX Graphics Infrastructure [**IDXGIOutput6**](/windows/win32/api/dxgi1_6/nn-dxgi1_6-idxgioutput6) interface is available for any app that uses DirectX, whether it's desktop or Universal Windows Platform (UWP). However, **IDXGIOutput6** *doesn't* support SDR displays with Advanced Color capabilities such as auto color management; it can identify only HDR displays.
 
-If you're writing a Win32 desktop app, and using DirectX to render, then use [**DXGI_OUTPUT_DESC1**](/windows/win32/api/DXGI1_6/ns-dxgi1_6-dxgi_output_desc1) to get display capabilities. Obtain an instance of that struct via [**IDXGIOutput6::GetDesc1**](/windows/win32/api/dxgi1_6/nf-dxgi1_6-idxgioutput6-getdesc1).
+If your app uses DirectX to render, you can also use [**DXGI_OUTPUT_DESC1**](/windows/win32/api/DXGI1_6/ns-dxgi1_6-dxgi_output_desc1) to get display capabilities. Obtain an instance of that struct via [**IDXGIOutput6::GetDesc1**](/windows/win32/api/dxgi1_6/nf-dxgi1_6-idxgioutput6-getdesc1).
 
 To check what Advanced Color kind is currently active, use the **ColorSpace** property, which is of type [**DXGI_COLOR_SPACE_TYPE**](/windows/win32/api/dxgicommon/ne-dxgicommon-dxgi_color_space_type), and contains one of the following values:
 
@@ -238,7 +240,7 @@ To check what Advanced Color kind is currently active, use the **ColorSpace** pr
 
 Most of the other members of **DXGI_OUTPUT_DESC1** provide quantitative information about the panel's physical color volume (luminance and chrominance), corresponding to SMPTE ST.2086 static HDR metadata. Even though ST.2086 was originally designed for HDR displays, that info is useful and is available for both HDR and SDR displays. You should use that information to configure your app's tone mapping and gamut mapping.
 
-Win32 desktop apps don't have a native mechanism to respond to Advanced Color capability changes. Instead, if your app uses a render loop, then you should query [**IDXGIFactory1::IsCurrent**](/windows/win32/api/DXGI/nf-dxgi-idxgifactory1-iscurrent) with each frame. If it reports **FALSE**, then you should obtain a new **DXGI_OUTPUT_DESC1**, and check which values have changed.
+Desktop apps can respond to Advanced Color capability changes through `DisplayInformation.AdvancedColorInfoChanged`, as described above. If you use the DXGI path in a render loop, query [**IDXGIFactory1::IsCurrent**](/windows/win32/api/DXGI/nf-dxgi-idxgifactory1-iscurrent) with each frame. If it reports **FALSE**, then you should obtain a new **DXGI_OUTPUT_DESC1**, and check which values have changed.
 
 In addition, your Win32 message pump should handle the [**WM_SIZE**](../winmsg/wm-size.md) message, which indicates that your app might have moved between different displays.
 
@@ -359,7 +361,7 @@ However, if your app performs its own composition of SDR and HDR content into a 
 
 You can obtain the current SDR reference white level in one of these ways:
 
-* **In a desktop app**. [**DISPLAYCONFIG_SDR_WHITE_LEVEL**](/windows/win32/api/wingdi/ns-wingdi-displayconfig_sdr_white_level) and [**QueryDisplayConfig**](/windows/win32/api/winuser/nf-winuser-querydisplayconfig).
+* **In a desktop app**. [`DisplayAdvancedColorInfo.SdrWhiteLevelInNits`](/windows/windows-app-sdk/api/winrt/microsoft.graphics.display.displayadvancedcolorinfo.sdrwhitelevelinnits) through Windows App SDK `DisplayInformation`, or [**DISPLAYCONFIG_SDR_WHITE_LEVEL**](/windows/win32/api/wingdi/ns-wingdi-displayconfig_sdr_white_level) and [**QueryDisplayConfig**](/windows/win32/api/winuser/nf-winuser-querydisplayconfig).
 * **In a UWP app**. [**AdvancedColorInfo.SdrWhiteLevelInNits**](/uwp/api/windows.graphics.display.advancedcolorinfo.sdrwhitelevelinnits) (using a [**CoreWindow**](/uwp/api/Windows.UI.Core.CoreWindow)).
 
 ### Step 2. Adjust color values of SDR content
@@ -399,7 +401,7 @@ Use [**AdvancedColorInfo**](/uwp/api/windows.graphics.display.advancedcolorinfo)
 
 #### Win32 (desktop) DirectX apps
 
-Use [**DXGI_OUTPUT_DESC1**](/windows/desktop/api/DXGI1_6/ns-dxgi1_6-dxgi_output_desc1) to get the display's color volume.
+Use Windows App SDK [`DisplayAdvancedColorInfo`](/windows/windows-app-sdk/api/winrt/microsoft.graphics.display.displayadvancedcolorinfo) or [**DXGI_OUTPUT_DESC1**](/windows/desktop/api/DXGI1_6/ns-dxgi1_6-dxgi_output_desc1) to get the display's color volume.
 
 ### Step 2. Get the content's color volume information
 
