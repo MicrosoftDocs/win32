@@ -15,5 +15,7 @@
     href: direct3d11-deployment.md
   - name: "DirectX Graphics Infrastructure (DXGI): Best Practices"
     href: dxgi-best-practices.md
+  - name: "Handling display changes in Windows games"
+    href: handle-display-changes-in-games.md
   - name: "High dynamic range displays and advanced color"
     href: high-dynamic-range.md
