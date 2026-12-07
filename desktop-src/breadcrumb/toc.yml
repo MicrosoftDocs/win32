@@ -81,6 +81,9 @@
                         - name: Interaction Context
                           tocHref: /windows/win32/input_intcontext/
                           topicHref: /windows/win32/input_intcontext/interaction-context-portal
+                        - name: Keyboard and Mouse Input
+                          tocHref: /windows/win32/inputdev/
+                          topicHref: /windows/win32/inputdev/user-input
                         - name: Pointer Device Input Stack
                           tocHref: /windows/win32/input_pointerdevice/
                           topicHref: /windows/win32/input_pointerdevice/pointer-device-stack-portal
@@ -99,16 +102,13 @@
                         - name: Touch Injection
                           tocHref: /windows/win32/input_touchinjection/
                           topicHref: /windows/win32/input_touchinjection/touch-injection-portal
-                        - name: Legacy Features
+                        - name: Legacy input technologies
                           # Topic in top-level TOC
                           topicHref: /windows/win32/legacy-user-interaction-features
                           items:
                             - name: Touch Input
                               tocHref: /windows/win32/wintouch/
                               topicHref: /windows/win32/wintouch/windows-touch-portal
-                            - name: Keyboard and Mouse Input
-                              tocHref: /windows/win32/inputdev/
-                              topicHref: /windows/win32/inputdev/user-input
                             - name: Tablet PC
                               tocHref: /windows/win32/tablet/
                               topicHref: /windows/win32/tablet/tablet-pc-development-guide
@@ -252,9 +252,6 @@
                     - name: Location API
                       tocHref: /windows/win32/locationapi/
                       topicHref: /windows/win32/locationapi/windows-location-api-portal
-                    - name: Sensor API
-                      tocHref: /windows/win32/sensorsapi/
-                      topicHref: /windows/win32/sensorsapi/portal
                     - name: UPnP APIs
                       tocHref: /windows/win32/upnp/
                       topicHref: /windows/win32/upnp/universal-plug-and-play-start-page
@@ -434,9 +431,6 @@
                     - name: Windows Imaging Component
                       tocHref: /windows/win32/wic/
                       topicHref: /windows/win32/wic/-wic-lh
-                    - name: Windows Mixed Reality
-                      tocHref: /windows/win32/mixedreality/
-                      topicHref: /windows/win32/mixedreality/mixed-reality-portal
                 - name: Networking and Internet
                   # Topic in top-level TOC
                   topicHref: /windows/win32/networking

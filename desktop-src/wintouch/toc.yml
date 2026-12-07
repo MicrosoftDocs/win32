@@ -58,25 +58,6 @@
           href: inertia-mechanics.md
         - name: "Handling Inertia in Unmanaged Code"
           href: handling-inertia-in-unmanaged-code.md
-  - name: "Windows Touch Samples"
-    href: windows-touch-samples.md
-    items: 
-    - name: "Manipulation and Inertia Sample"
-      href: manipulation-and-inertia-sample.md
-    - name: "Windows Touch Gesture Sample (MTGestures)"
-      href: windows-touch-gesture-sample--mtgestures-.md
-    - name: "Windows Touch Gestures in C# Sample (MTGesturesCS)"
-      href: windows-touch-gestures-in-c--sample--mtgesturescs-.md
-    - name: "Windows Touch Manipulation Sample (MTManipulation)"
-      href: windows-touch-manipulation-sample--mtmanipulation-.md
-    - name: "Windows Touch Scratchpad Sample (C++)"
-      href: windows-touch-scratchpad-sample--mtscratchpadwmtouch-.md
-    - name: "Windows Touch Scratchpad Sample (C#)"
-      href: windows-touch-scratchpad-sample-in-c---mtscratchpadwmtouchcs-.md
-    - name: "Windows Touch Scratchpad using the Real-time Stylus Sample (C++)"
-      href: windows-touch-scratchpad-using-the-real-time-stylus-sample--mtscratchpadrtstylus-.md
-    - name: "Windows Touch Scratchpad using the Real-Time Stylus Sample (C#)"
-      href: windows-touch-scratchpad-using-the-real-time-stylus-in-c--sample--mtscratchpadrtstyluscs-.md
   - name: "Windows Touch Programming Reference"
     href: windows-touch-programming-reference.md
     items: 

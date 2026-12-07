@@ -58,6 +58,8 @@
             href: ./input_sourceid/input-source-identification-portal.md
           - name: Interaction context
             href: ./input_intcontext/interaction-context-portal.md
+          - name: Keyboard and Mouse Input
+            href: ./inputdev/user-input.md
           - name: Pointer device stack
             href: ./input_pointerdevice/pointer-device-stack-portal.md
           - name: Pointer Input Messages and Notifications
@@ -70,16 +72,14 @@
             href: ./input_touchhittest/touch-hit-testing-portal.md
           - name: Touch input injection
             href: ./input_touchinjection/touch-injection-portal.md
-          - name: Legacy User Interaction Features
+          - name: Legacy input technologies
             items:
             - name: Overview
               href: ./legacy-user-interaction-features.md
             - name: Touch Input
               href: ./wintouch/windows-touch-portal.md
-            - name: Keyboard and Mouse Input
-              href: ./inputdev/user-input.md
-            - name: MultiPoint Mouse
-              href: https://msdn.microsoft.com/library/windows/desktop/ff877472.aspx
+            - name: MultiPoint Mouse (archived)
+              href: /previous-versions/msdn10/ee906605(v=msdn.10)
             - name: Tablet PC
               href: ./tablet/tablet-pc-development-guide.md
         - name: Windows and Messages
@@ -190,8 +190,6 @@
           href: ./deviceaccess/device-access-broker-api-portal.md
         - name: Location API
           href: ./locationapi/windows-location-api-portal.md
-        - name: Sensor API
-          href: ./sensorsapi/portal.md
         - name: UPnP APIs
           href: ./upnp/universal-plug-and-play-start-page.md
         - name: Web Services on Devices
@@ -336,8 +334,6 @@
           href: ./opengl/opengl.md
         - name: Windows Imaging Component
           href: ./wic/-wic-lh.md
-        - name: Windows Mixed Reality
-          href: ./mixedreality/mixed-reality-portal.md
         - name: Windows Color System
           href: ./wcs/windows-color-system.md
       - name: Networking and Internet

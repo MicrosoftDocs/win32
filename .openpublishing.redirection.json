@@ -127,7 +127,7 @@
     },
     {
       "source_path": "desktop-src/SensorsAPI/for-more-information.md",
-      "redirect_url": "/windows/win32/SensorsAPI/introduction-to-the-sensor-and-location-platform-in-windows",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/introduction-to-the-sensor-and-location-platform-in-windows",
       "redirect_document_id": false
     },
     {
@@ -1227,7 +1227,7 @@
     },
     {
       "source_path": "desktop-src/SensorsAPI/index.md",
-      "redirect_url": "/windows/win32/SensorsAPI/portal",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/portal",
       "redirect_document_id": false
     },
     {
@@ -55073,6 +55073,311 @@
     {
       "source_path": "desktop-src/Win7AppQual/wow64-is-now-an-optional-feature-for-server-core.md",
       "redirect_url": "/previous-versions/windows/win32/win7appqual/wow64-is-now-an-optional-feature-for-server-core",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/about-logical-sensors.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/about-logical-sensors",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/about-sensor-constants.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/about-sensor-constants",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/about-sensor-events.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/about-sensor-events",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/about-the-samples.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/about-the-samples",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/about-the-sensor-api.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/about-the-sensor-api",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/checking-for-supported-sensor-data-fields.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/checking-for-supported-sensor-data-fields",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/constants.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/constants",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/creating-light-aware-user-interfaces.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/creating-light-aware-user-interfaces",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/enumeration-types.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/enumeration-types",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/event-constants.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/event-constants",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/examples-of-light-aware-user-interfaces.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/examples-of-light-aware-user-interfaces",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/fundamentals-of-light-aware-user-interfaces.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/fundamentals-of-light-aware-user-interfaces",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/general-requirements-for-application-development.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/general-requirements-for-application-development",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/getting-started.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/getting-started",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/handling-data-from-multiple-light-sensors.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/handling-data-from-multiple-light-sensors",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/introduction-to-the-sensor-and-location-platform-in-windows.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/introduction-to-the-sensor-and-location-platform-in-windows",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/managing-user-permissions.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/managing-user-permissions",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/optimizing-the-user-experience.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/optimizing-the-user-experience",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/portal.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/portal",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/privacy-and-security-in-the-sensor-and-location-platform.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/privacy-and-security-in-the-sensor-and-location-platform",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/requesting-user-permissions.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/requesting-user-permissions",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/retrieving-a-sensor.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/retrieving-a-sensor",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/retrieving-sensor-data-fields.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/retrieving-sensor-data-fields",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/retrieving-vector-types.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/retrieving-vector-types",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-api-programming-guide.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-api-programming-guide",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-api-programming-reference.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-api-programming-reference",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-categories--types--and-datafields.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-categories--types--and-datafields",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-category-all.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-category-all",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-category-biometric.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-category-biometric",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-category-electrical.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-category-electrical",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-category-environmental.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-category-environmental",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-category-light.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-category-light",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-category-location.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-category-location",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-category-mechanical.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-category-mechanical",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-category-motion.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-category-motion",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-category-orientation.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-category-orientation",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-category-other.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-category-other",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-category-scanner.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-category-scanner",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-category-unsupported.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-category-unsupported",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensor-properties.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensor-properties",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/sensors-glossary.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/sensors-glossary",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/setting-and-retrieving-sensor-properties.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/setting-and-retrieving-sensor-properties",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/the-sensor-collection-object.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/the-sensor-collection-object",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/the-sensor-data-report-object.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/the-sensor-data-report-object",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/the-sensor-manager.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/the-sensor-manager",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/the-sensor-object.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/the-sensor-object",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/understanding-and-interpreting-lux-values.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/understanding-and-interpreting-lux-values",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/using-logical-sensors.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/using-logical-sensors",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/using-sensor-api-events.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/using-sensor-api-events",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/SensorsAPI/windows-sensors-com-interfaces.md",
+      "redirect_url": "/previous-versions/windows/win32/sensorsapi/windows-sensors-com-interfaces",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/wintouch/manipulation-and-inertia-sample.md",
+      "redirect_url": "/previous-versions/windows/win32/wintouch/manipulation-and-inertia-sample",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/wintouch/windows-touch-gesture-sample--mtgestures-.md",
+      "redirect_url": "/previous-versions/windows/win32/wintouch/windows-touch-gesture-sample--mtgestures-",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/wintouch/windows-touch-gestures-in-c--sample--mtgesturescs-.md",
+      "redirect_url": "/previous-versions/windows/win32/wintouch/windows-touch-gestures-in-c--sample--mtgesturescs-",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/wintouch/windows-touch-manipulation-sample--mtmanipulation-.md",
+      "redirect_url": "/previous-versions/windows/win32/wintouch/windows-touch-manipulation-sample--mtmanipulation-",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/wintouch/windows-touch-samples.md",
+      "redirect_url": "/previous-versions/windows/win32/wintouch/windows-touch-samples",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/wintouch/windows-touch-scratchpad-sample--mtscratchpadwmtouch-.md",
+      "redirect_url": "/previous-versions/windows/win32/wintouch/windows-touch-scratchpad-sample--mtscratchpadwmtouch-",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/wintouch/windows-touch-scratchpad-sample-in-c---mtscratchpadwmtouchcs-.md",
+      "redirect_url": "/previous-versions/windows/win32/wintouch/windows-touch-scratchpad-sample-in-c---mtscratchpadwmtouchcs-",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/wintouch/windows-touch-scratchpad-using-the-real-time-stylus-in-c--sample--mtscratchpadrtstyluscs-.md",
+      "redirect_url": "/previous-versions/windows/win32/wintouch/windows-touch-scratchpad-using-the-real-time-stylus-in-c--sample--mtscratchpadrtstyluscs-",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/wintouch/windows-touch-scratchpad-using-the-real-time-stylus-sample--mtscratchpadrtstylus-.md",
+      "redirect_url": "/previous-versions/windows/win32/wintouch/windows-touch-scratchpad-using-the-real-time-stylus-sample--mtscratchpadrtstylus-",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/mixedreality/mixed-reality-com-interfaces.md",
+      "redirect_url": "/previous-versions/windows/win32/mixedreality/mixed-reality-com-interfaces",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "desktop-src/mixedreality/mixed-reality-portal.md",
+      "redirect_url": "/previous-versions/windows/win32/mixedreality/mixed-reality-portal",
       "redirect_document_id": false
     }
   ]

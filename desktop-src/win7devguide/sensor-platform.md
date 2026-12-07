@@ -27,5 +27,5 @@ The [Sensor Class Extension](/windows-hardware/drivers/sensors/about-the-sensor-
 
 <dl> <dt>
 
-[Sensor API](../sensorsapi/portal.md)
+[Sensor API (archived)](/previous-versions/windows/win32/sensorsapi/portal)
 </dt> <dt>
