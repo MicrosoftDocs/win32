@@ -252,9 +252,6 @@
                     - name: Location API
                       tocHref: /windows/win32/locationapi/
                       topicHref: /windows/win32/locationapi/windows-location-api-portal
-                    - name: Sensor API
-                      tocHref: /windows/win32/sensorsapi/
-                      topicHref: /windows/win32/sensorsapi/portal
                     - name: UPnP APIs
                       tocHref: /windows/win32/upnp/
                       topicHref: /windows/win32/upnp/universal-plug-and-play-start-page
@@ -434,9 +431,6 @@
                     - name: Windows Imaging Component
                       tocHref: /windows/win32/wic/
                       topicHref: /windows/win32/wic/-wic-lh
-                    - name: Windows Mixed Reality
-                      tocHref: /windows/win32/mixedreality/
-                      topicHref: /windows/win32/mixedreality/mixed-reality-portal
                 - name: Networking and Internet
                   # Topic in top-level TOC
                   topicHref: /windows/win32/networking

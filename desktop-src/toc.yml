@@ -190,8 +190,6 @@
           href: ./deviceaccess/device-access-broker-api-portal.md
         - name: Location API
           href: ./locationapi/windows-location-api-portal.md
-        - name: Sensor API
-          href: ./sensorsapi/portal.md
         - name: UPnP APIs
           href: ./upnp/universal-plug-and-play-start-page.md
         - name: Web Services on Devices
@@ -336,8 +334,6 @@
           href: ./opengl/opengl.md
         - name: Windows Imaging Component
           href: ./wic/-wic-lh.md
-        - name: Windows Mixed Reality
-          href: ./mixedreality/mixed-reality-portal.md
         - name: Windows Color System
           href: ./wcs/windows-color-system.md
       - name: Networking and Internet
