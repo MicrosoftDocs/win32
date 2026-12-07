@@ -191,7 +191,7 @@ The [Graphics, multimedia,](/previous-versions//aa969176(v=vs.85)) [audio, and 
     -   [Print Schema Specification](https://download.microsoft.com/download/D/E/C/DECA6E6B-3E81-48E7-B7EF-6D92A547D03C/print-schema-spec-2-0.zip)
     -   [Print Ticket](../printdocs/print-ticket-api.md)
     -   [XPS Print](../printdocs/xpsprint-api.md)
--   [Sensors](../SensorsAPI/sensor-api-programming-reference.md)
+-   [Sensors (archived overview)](/previous-versions/windows/win32/sensorsapi/sensor-api-programming-reference)
 -   [System Event Notification Service (SENS)](../sens/sens-reference.md)
 -   [Tool Help](../toolhelp/tool-help-reference.md)
 -   [UPnP](../UPnP/universal-plug-and-play-start-page.md)
