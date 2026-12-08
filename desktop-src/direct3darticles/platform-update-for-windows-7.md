@@ -1,12 +1,15 @@
 ---
-title: Platform Update for Windows 7
-description: This topic describes improvements to components of the Windows 7 graphics stack that become available through the Platform Update for Windows 7.
+title: Platform Update for Windows 7 (historical compatibility)
+description: Historical feature-support information for the Platform Update for Windows 7, retained for compatibility and API-version references.
 ms.assetid: C6DC0D38-E17C-4924-AF7C-6AE74C6C50D1
 ms.topic: reference
-ms.date: 05/31/2018
+ms.date: 12/07/2026
 ---
 
 # Platform Update for Windows 7
+
+> [!IMPORTANT]
+> This article preserves historical Windows 7 compatibility details used by API-version documentation. It isn't installation or API-selection guidance for current Windows development. For current graphics programming resources, see [Direct3D 11 graphics](../direct3d11/atoc-dx-graphics-direct3d-11.md) and [What is Direct3D 12?](../direct3d12/what-is-directx-12-.md).
 
 This topic describes improvements to components of the Windows 7 graphics stack that become available through the [Platform Update for Windows 7](https://support.microsoft.com/kb/2670838).
 
