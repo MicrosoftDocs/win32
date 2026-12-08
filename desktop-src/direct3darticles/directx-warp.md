@@ -3,7 +3,7 @@ title: Windows Advanced Rasterization Platform (WARP) Guide
 description: This article describes Windows Advanced Rasterization Platform (WARP) and the following aspects of WARP.
 ms.assetid: C40A96EB-64AA-46EB-85A9-7C996ABC8BFE
 ms.topic: concept-article
-ms.date: 12/02/2026
+ms.date: 12/07/2026
 ---
 
 # Windows Advanced Rasterization Platform (WARP) Guide
@@ -73,7 +73,7 @@ Various algorithms and applications (image processing algorithms, printing, remo
 
 ### Completing the DirectX Graphics Platform
 
-WARP allows you to access all Direct3D 10 and later graphics features even on computers without Direct3D 10 and later graphics hardware. Direct3D 10 removed capability bits (caps); that is, you no longer need to verify whether graphics capabilities are available from graphics hardware because Direct3D 10 and later guarantees this availability. You can now use all the features of a wide range of video cards knowing that their application will behave and look the same everywhere. You can scale the performance of these applications by simply disabling expensive graphics features on low end video cards or rendering to smaller targets.
+WARP enables Direct3D rendering without a hardware rendering device. As with a hardware device, check the feature level and optional capabilities required by your application rather than assuming that every feature is available. See [`ID3D11Device::CheckFeatureSupport`](/windows/win32/api/d3d11/nf-d3d11-id3d11device-checkfeaturesupport) or [`ID3D12Device::CheckFeatureSupport`](/windows/win32/api/d3d12/nf-d3d12-id3d12device-checkfeaturesupport), as appropriate for your rendering API.
 
 ### Providing Driver Behavior Isolation
 
@@ -81,7 +81,7 @@ Ideally, graphics drivers would be perfect pieces of software, but in the real w
 
 ## WARP Capabilities and Requirements
 
-WARP fully supports all Direct3D features. For example, WARP has always supported the following most important features:
+WARP capabilities depend on the installed runtime and Direct3D API. The following list summarizes capabilities of earlier WARP versions; query the runtime your application uses for its supported features:
 
 -   All the precision requirements of the Direct3D 10 and 10.1 specification
 -   Direct3D 11 when used with feature levels 9\_1, 9\_2, 9\_3, 10\_0, and 10\_1 (for more information about feature levels, see [**D3D\_FEATURE\_LEVEL**](/windows/win32/api/d3dcommon/ne-d3dcommon-d3d_feature_level))
@@ -96,13 +96,9 @@ Windows 8, Windows 10, Windows Server 2012 & above, and Windows RT include th
 
 Windows 10 Fall Creators Update (1709) includes a new version of WARP that supports [Direct3D 12](../direct3d12/direct3d-12-graphics.md) feature levels 12\_0 and 12\_1.
 
-A future Windows 11 update will include a version of WARP that supports Direct3D 12 feature level 12\_2. This functionality became available in preview form in Windows Insider build 27718.
+For Direct3D 12, request the feature level your application requires through [`D3D12CreateDevice`](/windows/win32/api/d3d12/nf-d3d12-d3d12createdevice), and check optional capabilities through [`ID3D12Device::CheckFeatureSupport`](/windows/win32/api/d3d12/nf-d3d12-id3d12device-checkfeaturesupport). Don't infer feature availability solely from a Windows product name or an earlier preview build.
 
-The minimum computer requirements for WARP are the same as for Windows Vista, specifically:
-
--   Minimum 800 MHz CPU
--   MMX, SSE, or SSE2 is not required
--   Minimum 512 MB of RAM
+Use the system requirements for the Windows version and WARP runtime that you deploy. Historical Windows Vista CPU and memory requirements aren't deployment requirements for current Windows applications. For the NuGet runtime, also review the package-specific requirements under [Deploy the WARP NuGet package](#deploy-the-warp-nuget-package).
 
 ## How to Use WARP
 
@@ -110,11 +106,17 @@ For Direct3D 12, creating a WARP device requires first identifying the WARP adap
 
 Direct3D 10, 10.1, and 11 components can use an additional driver type that you can specify when you create the device (for example, when you call the [**D3D11CreateDevice**](/windows/win32/api/d3d11/nf-d3d11-d3d11createdevice) function). That driver type is [**D3D10\_DRIVER\_TYPE\_WARP**](/windows/win32/api/d3d10misc/ne-d3d10misc-d3d10_driver_type) or [**D3D\_DRIVER\_TYPE\_WARP**](/windows/win32/api/d3dcommon/ne-d3dcommon-d3d_driver_type). When you specify that driver type, the runtime creates a WARP device and does not initialize a hardware device.
 
-Direct3D 9 and older components can only run on WARP when the Microsoft Basic Display Adapter is present, meaning that no GPU is present in the system.
+Direct3D 9 and older components can run on WARP when the system uses Microsoft Basic Display Adapter. That doesn't necessarily mean that the computer has no GPU.
 
-Because WARP uses the same software interface to Direct3D as the reference rasterizer does, any Direct3D application that can support running with the reference rasterizer can be tested by using WARP. For legacy reference-rasterizer testing, rename D3d10warp.dll to D3d10ref.dll and place it in the same folder as the sample or application. Next, when you switch to ref, you will see WARP rendering. These steps aren't the deployment method for the NuGet redistributable described below.
+### Legacy reference-rasterizer testing
+
+The following procedure applies to older samples that use a reference rasterizer. It isn't the deployment method for the WARP NuGet package.
+
+Because WARP uses the same software interface to Direct3D as the reference rasterizer does, applications that support the reference rasterizer can use it for this legacy test. Rename D3d10warp.dll to D3d10ref.dll and place it in the same folder as the sample or application. Next, when you switch to ref, you will see WARP rendering.
 
 If you rename WARP to D3d10ref.dll and place it in C:\\Program Files (x86)\\Microsoft DirectX SDK (June 2010)\\Samples\\C++\\Direct3D\\Bin\\x86, you can run all the DirectX samples against WARP, either by clicking the "Toggle Ref" button in the sample, or by running the sample with /ref specified on the command line.
+
+### Deploy the WARP NuGet package
 
 The [Microsoft.Direct3D.WARP NuGet package](https://www.nuget.org/packages/Microsoft.Direct3D.WARP) provides newer WARP binaries for development and testing. Version 1.0.23 is the first release licensed for redistribution with end-user Windows applications. Only release builds licensed for redistribution can be shipped; preview builds are for development and testing. Review the package license and distributable files list.
 
@@ -160,7 +162,7 @@ WARP uses the thread pool and complex task management and dependency tracking th
 
 WARP uses deferred rendering. That is, WARP can batch rendering commands so that rasterization occurs only when sufficient data is available to use all the CPU resources efficiently. Work on the main application thread is minimized to allow the application to submit commands as quickly as possible. If an application is also multi-threaded, and it uses the thread pool, work will be evenly distributed between WARP and the application.
 
-The WARP code generator has been tuned to make best use of the modern CPU architecture. WARP runs on all computers that can run Windows Vista and later operating systems, even if the computer does not support SSE. However, WARP has been optimized for computers that support SSE2. It also contains optimizations for specific architectures of AMD and Intel processors, as well as support for the SSE 4.1 extensions. The [WARP NuGet.org releases](https://www.nuget.org/packages/Microsoft.Direct3D.WARP) also add support for AVX, AVX2, and AVX512 CPU extensions.
+The WARP code generator uses optimizations for the CPU architecture on which it runs. The instruction sets available to a particular WARP runtime depend on its version and execution environment. Don't use historical Windows Vista or SSE requirements to determine support for current deployments. Review the [WARP NuGet package](https://www.nuget.org/packages/Microsoft.Direct3D.WARP) for package-specific requirements and changes.
 
 WARP does not require graphics hardware to execute. It can execute even in situations where hardware is not available or cannot be initialized.
 

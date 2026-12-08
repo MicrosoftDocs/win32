@@ -1,14 +1,17 @@
 ---
-title: Graphics APIs in Windows
-description: This articles discusses Windows graphics features and APIs.
+title: Graphics APIs in earlier versions of Windows
+description: Historical overview of Windows XP, Vista, Windows 7, and Windows 8 graphics architecture, with links to current Direct3D guidance.
 ms.assetid: 54cd5027-cdcf-fc4a-40a9-beacfaa08681
 ms.topic: concept-article
-ms.date: 07/08/2024
+ms.date: 12/07/2026
 ---
 
 # Graphics APIs in Windows
 
-Windows Vista includes support for an entirely new display driver model that represents a major revision in the design of video drivers since the introduction of the Windows Driver Model (WDM) for Windows 98. This redesigned model reflects the evolution of video hardware from the world of 2D raster operations and GDI applications to that of 3D games with fixed-function graphics hardware, and finally to that of the modern programmable graphics processing unit (GPU) that supports a wide-range of high-performance graphics applications. Windows 7 and Windows 8 build on the Windows Vista graphics infrastructure by providing additional graphics features and APIs. This articles discusses Windows graphics features and APIs.
+> [!IMPORTANT]
+> This historical overview describes graphics architecture and API changes through Windows 8. It isn't a guide to choosing an API for a new application. For current development, see [What is Direct3D 12?](../direct3d12/what-is-directx-12-.md), which also discusses Direct3D 11, and the [Direct3D 11 programming guide](../direct3d11/atoc-dx-graphics-direct3d-11.md).
+
+Windows Vista introduced a display driver model that represented a major revision in video driver design. Windows 7 and Windows 8 built on that infrastructure. The following sections preserve the background needed to understand those versions and maintain applications that target them.
 
 -   [Background](#background)
 -   [Direct3D 9](#direct3d-9)
@@ -39,7 +42,7 @@ For more information about the WDDM, see [Windows Vista Display Driver Model (WD
 
 ## Direct3D 9
 
-Version 9 of DirectX was first released for Windows in 2002, with subsequent updates in 2003 and 2004. This API represents a decade of evolution of the DirectX technologies, the introduction of more powerful shader programming models for Direct3D, and a maturity backed by thousands of shipping titles. Direct3D 9 is the primary graphics interface on Windows Vista. It remains the ideal API to use for writing 3D games and applications that need to run on the broad range of existing hardware and Windows releases. The details of the new driver model are hidden from applications using the Direct3D 9 interfaces, but behind the scenes the operating system is taking full advantage of the new capabilities to provide true multitasking of the GPU, more efficient resource management, and robust performance.
+Version 9 of DirectX was first released for Windows in 2002, with subsequent updates in 2003 and 2004. Direct3D 9 was a primary graphics interface for Windows Vista-era applications. Its compatibility characteristics remain relevant when maintaining those applications; they aren't a recommendation to choose Direct3D 9 for a new game. The Windows Vista driver model hides many of its resource-management changes from applications that use the Direct3D 9 interfaces.
 
 To ensure full compatibility with older versions of Windows, some quirks of the old driver model must be emulated even with the new Windows Vista display driver model. For example, when a full-screen application loses focus, it must assume it has lost all the resources in video memory (VRAM) and reload those it created as unmanaged resources even though the new driver model handles the resources transparently without evicting them from the device context. Even the concept of a managed vs. default resource type is specific to the old driver model. Another example is the expectation of failure when allocating unmanaged (default pool) resources in excess of the amount of VRAM available, even though the new driver model can provide a nearly unlimited amount of virtual video memory. Because of these requirements, Direct3D applications running on Windows Vista will still receive these error conditions. Thus, they are limited in their ability to use the basic Direct3D 9 interfaces to fully use some features of the new driver model.
 
@@ -47,9 +50,9 @@ While new systems shipping with Windows Vista will include video cards with WDDM
 
 ## Direct3D 9Ex
 
-The Direct3D 9Ex interface provides access to a slight extension of the standard Direct3D 9 API that exposes the virtualized resource allocation, new lost device semantics, and some other new features available while running on Windows Vista. By creating this extended object, the Direct3D 9 API uses the new semantics, and therefore requires the application to use different logic (and therefore different code paths) for resource creation, management, and error handling for new kinds of conditions. This API is only available on Windows Vista, and it requires WDDM drivers. Because Direct3D 9Ex uses a separate API and driver code path than Direct3D 9, supporting this API requires additional test cases for your application.
+The Direct3D 9Ex interface extends Direct3D 9 with virtualized resource allocation, new lost-device semantics, and other features introduced with Windows Vista. It requires WDDM drivers; it isn't restricted to Windows Vista. Creating the extended object changes resource-management and error-handling behavior, so applications that support both Direct3D 9 and Direct3D 9Ex need to test both code paths. For details, see [Direct3D 9Ex improvements](direct3d-9ex-improvements.md).
 
-The primary reason for creating the new Direct3D 9Ex API was to allow full access to the new capabilities of WDDM while maintaining compatibility for existing Direct3D applications. The new 3D desktop and many Windows Vista-specific applications make use of this version of Direct3D 9, but they are not functional when running on older XPDM drivers. Because the Direct3D 9Ex API will never appear on older versions of Windows due to a lack of support for the WDDM, the standard Direct3D 9 interfaces cover a much broader set of systems. For high-performance applications that can take advantage of the next generation of video hardware, the entirely new version 10 of Direct3D provides many new capabilities not exposed by Direct3D 9Ex. As a result, for games and most other applications, Direct3D 9 or Direct3D 10 is the recommended API.
+Direct3D 9Ex let existing Direct3D applications use WDDM capabilities, while Direct3D 10 introduced a redesigned API for the hardware available at that time. For new games, evaluate current Direct3D 11 and Direct3D 12 guidance rather than selecting an API from these historical comparisons.
 
 > [!Note]  
 > The DirectX SDK does not provide samples, headers, or libraries for the Direct3D 9Ex interface. For more information about Direct3D 9Ex, see [DirectX for Windows Vista](/previous-versions//ms681824(v=vs.85)).
@@ -114,15 +117,13 @@ Windows Vista, Windows 7, and Windows 8 provide the same support as Windows X
 
 The Windows Vista, Windows 7, and Windows 8 graphics systems are designed to support a broad range of hardware and usage scenarios to enable new technology while continuing to support existing systems. Existing graphics interfaces, such as GDI, GDI+, and older versions of Direct3D, continue to work on Windows Vista and Windows 7, but are internally remapped where possible. This means that the majority of existing Windows applications will continue to work.
 
-Windows Vista, Windows 7, and Windows 8 continue to support the same Direct3D and DirectDraw interfaces as Windows XP, back to version 3 of DirectX (with the exception of Direct3D's Retained Mode, which has been removed). Just as with Windows XP Professional x64 Edition, 64-bit native applications on newer versions of Windows are limited to Direct3D9, DirectDraw7, or newer interfaces. High-performance applications should make use of Direct3D 9 or later to ensure that they have the closest match to the hardware capabilities.
+Windows Vista, Windows 7, and Windows 8 preserved older Direct3D and DirectDraw interfaces for application compatibility, except for Direct3D Retained Mode. On those Windows versions, as on Windows XP Professional x64 Edition, native 64-bit applications use Direct3D 9, DirectDraw 7, or later interfaces rather than the earlier interfaces. These compatibility details aren't API-selection guidance for new high-performance applications.
 
 ## Recommendations
 
-Consider the following recommendations when selecting an API for your graphical application:
+For a new application, evaluate [Direct3D 12](../direct3d12/what-is-directx-12-.md) and [Direct3D 11](../direct3d11/atoc-dx-graphics-direct3d-11.md) against your engine, hardware, and development requirements. Direct3D 11 remains an option alongside Direct3D 12; don't select an API solely from the historical comparisons above.
 
--   Use Direct3D 9 if your application must support Windows XP or an earlier version of Windows.
--   Use Direct3D 9 if you want to support Windows Vista or Windows 7 running with XPDM drivers. For Windows Vista or Windows 7 systems that lack Direct3D 10 or better video hardware, you can either choose to use the existing Windows XP Direct3D 9 code path or use the 10level9 feature levels through the Direct3D 10.1 or Direct3D 11 API.
--   Use Direct3D 11 to take advantage of the next generation of video hardware on Windows Vista, Windows 7, and Windows 8. Windows Store apps must use Direct3D 11 or later.
+For presentation choices, see [For best performance, use DXGI flip model](../direct3ddxgi/for-best-performance--use-dxgi-flip-model.md). When maintaining an older application, check the requirements of its specific APIs and target Windows versions.
 
  
 

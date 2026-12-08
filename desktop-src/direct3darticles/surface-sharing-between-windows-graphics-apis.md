@@ -1,12 +1,15 @@
 ---
-title: Surface sharing between Windows graphics APIs
-description: This topic provides a technical overview of interoperability using surface sharing between Windows graphics APIs, including Direct3D 11, Direct2D, DirectWrite, Direct3D 10, and Direct3D 9Ex.
+title: Surface sharing between legacy Windows graphics APIs
+description: Historical surface-sharing scenarios for Direct3D 9Ex, Direct3D 10.1, and Direct2D, with version-specific WARP compatibility guidance.
 ms.assetid: 65abf33e-3d15-42ff-99bd-674f24da773e
 ms.topic: reference
-ms.date: 05/31/2018
+ms.date: 12/08/2026
 ---
 
 # Surface sharing between Windows graphics APIs
+
+> [!IMPORTANT]
+> This article describes Windows Vista- and Windows 7-era interoperability paths, including a legacy Direct3D 9Ex helper. For Direct2D interoperability with a Direct3D 11 device, start with [Direct2D devices and device contexts](../Direct2D/devices-and-device-contexts.md). Software-rendering restrictions depend on the Direct3D API and Windows version; don't apply the Direct3D 10.1 limitations below to all later WARP runtimes.
 
 This topic provides a technical overview of interoperability using surface sharing between Windows graphics APIs, including Direct3D 11, Direct2D, DirectWrite, Direct3D 10, and Direct3D 9Ex. If you already have a working knowledge of these APIs, this paper can help you use multiple APIs to render to the same surface in an application designed for the Windows 7 or Windows Vista operating systems. This topic also provides best practice guidelines and pointers to additional resources.
 
@@ -158,7 +161,7 @@ Enables the resource created to be synchronized using the IDXGIKeyedMutex::Acqui
 
   
 If any of the listed functions are called with the D3D10\_RESOURCE\_MISC\_SHARED\_KEYEDMUTEX flag set, the interface returned can be queried for an IDXGIKeyedMutex interface, which implements AcquireSync and ReleaseSync APIs to synchronize access to the surface. The device creating the surface and any other device opening the surface (using OpenSharedResource) is required to call IDXGIKeyedMutex::AcquireSync before any rendering commands to the surface, and IDXGIKeyedMutex::ReleaseSync when it is done rendering.  
-WARP and REF devices do not support shared resources. Attempting to create a resource with this flag on either a WARP or REF device will cause the create method to return an E\_OUTOFMEMORY error code.  
+For the Direct3D 10.1 resources described in this section, WARP and REF devices don't support shared resources. Attempting to create such a resource with this flag on a WARP or REF device returns E\_OUTOFMEMORY. This restriction doesn't describe Direct3D 11 WARP support on Windows 8 and later; see [Software rasterizer](#software-rasterizer).
 **IDXGIKEYEDMUTEX INTERFACE**  
 A new interface in DXGI 1.1, IDXGIKeyedMutex, represents a keyed mutex, which allows exclusive access to a shared resource that is used by multiple devices. For reference documentation about this interface and its two methods, AcquireSync and ReleaseSync, see [IDXGIKeyedMutex](https://msdn.microsoft.com/library/ee421920(VS.85).aspx).  
 </dl>
@@ -296,7 +299,7 @@ Applications that use Direct2D can share a Direct3D 10.1 device and use a synchr
 
 ### Software Rasterizer
 
-Synchronized shared surfaces are not supported when applications use the Direct3D or Direct2D software rasterizers, including the reference rasterizer and WARP, instead of using graphics hardware acceleration.
+WARP shared-resource support depends on the Direct3D API and Windows version. The Direct3D 10.1 WARP restriction described earlier isn't a blanket restriction on later WARP runtimes. For Direct3D 11, WARP devices support shared resources starting with Windows 8, including resources created with `D3D11_RESOURCE_MISC_SHARED_KEYEDMUTEX`. Reference-rasterizer (REF) devices don't support shared resources; the Windows 8 exception applies only to WARP. See [`D3D11_RESOURCE_MISC_FLAG`](/windows/win32/api/d3d11/ne-d3d11-d3d11_resource_misc_flag) and check the requirements for the API path your application uses.
 
 ### Interoperability between Direct3D 9Ex and DXGI based APIs
 

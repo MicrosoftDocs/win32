@@ -1,14 +1,17 @@
 ---
-title: DirectX Graphics Infrastructure (DXGI) Best Practices
-description: This article discusses key porting issues.
+title: DXGI guidance for porting Direct3D 9 applications
+description: Migration guidance for existing Direct3D 9 applications, with links to current DXGI flip-model presentation recommendations.
 ms.assetid: 2df92ffe-1bfc-d682-2770-20cf0c831c9b
 ms.topic: best-practice
-ms.date: 05/31/2018
+ms.date: 12/08/2026
 ---
 
 # DirectX Graphics Infrastructure (DXGI): Best Practices
 
-Microsoft DirectX Graphics Infrastructure (DXGI) is a new subsystem that was introduced with Windows Vista that encapsulates some of the low-level tasks that are needed by Direct3D 10, 10.1, 11, and 11.1. From the perspective of a Direct3D 9 programmer, DXGI encompasses most of the code for enumeration, swap-chain creation, and presentation that previously was packed into the Direct3D 9 APIs. When you port an app to DXGI and Direct3D 10.x and Direct3D 11.x, you need to take some considerations into account to ensure that the process runs smoothly.
+> [!IMPORTANT]
+> This article focuses on porting existing Direct3D 9 applications and includes older full-screen-exclusive presentation behavior. For current presentation recommendations, start with [For best performance, use DXGI flip model](../direct3ddxgi/for-best-performance--use-dxgi-flip-model.md).
+
+Microsoft DirectX Graphics Infrastructure (DXGI) handles low-level tasks such as adapter enumeration, swap-chain creation, and presentation. Direct3D 9 exposed many of these tasks through its own APIs. The following sections describe considerations when porting an existing application from Direct3D 9 to DXGI with Direct3D 10.x or Direct3D 11.x.
 
 This article discusses key porting issues.
 
@@ -30,7 +33,9 @@ DXGI attempts to simplify this approach by combining the two cases. For example,
 
 The methodology of the preceding explanation follows a very particular path. DXGI set the full-screen resolution to the desktop resolution by default. Many applications, however, switch to a preferred full-screen resolution. In such a case, DXGI provides [**IDXGISwapChain::ResizeTarget**](/windows/desktop/api/dxgi/nf-dxgi-idxgiswapchain-resizetarget). This should be called before calling [**SetFullscreenState**](/windows/desktop/api/dxgi/nf-dxgi-idxgiswapchain-setfullscreenstate). Although these methods can be called in the opposite order (**SetFullscreenState** first, followed by **ResizeTarget**), doing so causes an extra WM\_SIZE message to be sent to the application. (Doing so can also cause flickering, since DXGI could be forced to perform two mode changes.) After calling **SetFullscreenState**, it is advisable to call **ResizeTarget** again with the **RefreshRate** member of [**DXGI\_MODE\_DESC**](/previous-versions/windows/desktop/legacy/bb173064(v=vs.85)) zeroed out. This amounts to a no-operation instruction in DXGI, but it can avoid issues with the refresh rate, which are discussed next.
 
-When in full-screen mode, the Desktop Window Manager (DWM) is disabled. DXGI can perform a flip to present the back buffer contents instead of doing a blit, which it would do in windowed mode. This performance gain can be undone, however, if certain requirements are not met. To ensure that DXGI does a flip instead of a blit, the front buffer and back buffer must be sized identically. If the application correctly handles its WM\_SIZE messages, this should not be a problem. Also, the formats must be identical.
+The historical presentation model described here contrasts full-screen-exclusive flipping with windowed blt-model presentation. Don't generalize that distinction to current Windows: a windowed flip-model swap chain can also present efficiently, including through Independent Flip. Full-screen mode doesn't imply that DWM is disabled. See [For best performance, use DXGI flip model](../direct3ddxgi/for-best-performance--use-dxgi-flip-model.md) for the applicable conditions. Guidance about disabling DWM composition applies to [Windows 7 and earlier](../dwm/composition-ovw.md#disabling-dwm-composition-windows7-and-earlier).
+
+For the full-screen-exclusive presentation path described here, the front and back buffers must have identical sizes and formats for DXGI to flip rather than blit. Handle WM\_SIZE messages and call **ResizeBuffers** as described earlier to keep the buffer sizes matched.
 
 The problem for most applications is the refresh rate. The refresh rate that is specified in the call to [**ResizeTarget**](/windows/desktop/api/dxgi/nf-dxgi-idxgiswapchain-resizetarget) must be a refresh rate that is enumerated by the [**IDXGIOutput**](/windows/desktop/api/dxgi/nn-dxgi-idxgioutput) object that the swap chain is using. DXGI can automatically calculate this value if the application zeroes out the **RefreshRate** member of [**DXGI\_MODE\_DESC**](/previous-versions/windows/desktop/legacy/bb173064(v=vs.85)) that is passed into **ResizeTarget**. It is important not to assume that certain refresh rates will always be supported and to simply hard-code a value. Often, developers choose 60 Hz as the refresh rate, not knowing that the enumerated refresh rate from the monitor is approximately 60,000 / 1,001 Hz from the monitor. If the refresh rate does not match the expected refresh rate of 60, DXGI is forced to perform a blit in full-screen mode instead of a flip.
 
