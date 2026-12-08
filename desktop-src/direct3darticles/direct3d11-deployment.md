@@ -1,14 +1,17 @@
 ---
-title: Direct3D 11 deployment for game developers
-description: This article describes how to deploy the Direct3D 11 components on a system if necessary.
+title: Historical Direct3D 11 deployment for game developers
+description: Historical guidance for installing the Direct3D 11 platform update on Windows Vista with D3D11InstallHelper and older installers.
 ms.assetid: 1fd43638-0d67-4a94-3be6-8789095f491e
 ms.topic: concept-article
-ms.date: 05/31/2018
+ms.date: 12/07/2026
 ---
 
 # Direct3D 11 deployment for game developers
 
-This article describes how to deploy the Direct3D 11 components on a system if necessary.
+> [!IMPORTANT]
+> This article preserves the procedure for installing the Direct3D 11 platform update on Windows Vista. That procedure isn't a deployment step for current Windows applications. For current development resources, see [Direct3D 11 graphics](../direct3d11/atoc-dx-graphics-direct3d-11.md) and [Where is the DirectX SDK?](../directx-sdk--august-2009-.md).
+
+Use the following installation-helper information only when maintaining an application that targets the historical Windows versions discussed here.
 
 -   [Overview](#overview)
 -   [Direct3D 11.3](#direct3d-113)
@@ -32,7 +35,7 @@ All of these new graphics components are built into the Windows 7 and Windows Se
 The D3D11InstallHelper sample is designed to simplify detection of the Direct3D 11 API, automatically install the system update if applicable to an end-user's computer, and to provide appropriate messages to the end-user on manual procedure if a newer Service Pack is required.
 
 > [!Note]  
-> The HLSL compiler (D3DCompile\*.dll) and the D3DX utility library for Direct3D 11 (D3DX11\*.dll) are not built into any version of the Windows operating system, but they can be deployed as part of an application's installer by using the existing DirectSetup technology; for more information about using DirectSetup, see [DirectX Installation for Game Developers](/windows/desktop/DxTechArts/directx-setup-for-game-developers). "Effects 11" is available as a shared source support library at [Effects for Direct3D 11 Update](https://github.com/Microsoft/FX11), and you can include it directly into an app (much like the DXUT utility library). Thus, it doesn't have any additional run-time redistribution requirements.
+> Don't use this historical platform-update procedure to determine current compiler or utility-library deployment requirements. See [Where is the DirectX SDK?](../directx-sdk--august-2009-.md) for Windows SDK compiler guidance, the deprecated D3DX libraries, and their alternatives. For the older DirectSetup procedure, see [DirectX Installation for Game Developers](../DxTechArts/directx-setup-for-game-developers.md). Effects 11 is available as a source library in [FX11](https://github.com/Microsoft/FX11).
 
 ## Direct3D 11.3
 

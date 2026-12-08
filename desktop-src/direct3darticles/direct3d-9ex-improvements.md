@@ -1,12 +1,15 @@
 ---
-title: Direct3D 9Ex improvements
-description: This topic describes Windows 7's added support for Flip Mode Present and its associated present statistics in Direct3D 9Ex and Desktop Window Manager.
+title: Direct3D 9Ex improvements for legacy applications
+description: Historical guidance for maintaining Direct3D 9Ex flip-model presentation and present statistics introduced with Windows 7.
 ms.assetid: cb92a162-57eb-4aee-af7a-c8ece37075a7
 ms.topic: reference
-ms.date: 05/31/2018
+ms.date: 12/07/2026
 ---
 
 # Direct3D 9Ex improvements
+
+> [!IMPORTANT]
+> This article is for maintaining existing Direct3D 9Ex applications. Its Windows 7-era presentation and DWM on/off scenarios aren't general guidance for new applications. For current presentation choices, see [For best performance, use DXGI flip model](../direct3ddxgi/for-best-performance--use-dxgi-flip-model.md).
 
 This topic describes Windows 7's added support for Flip Mode Present and its associated present statistics in Direct3D 9Ex and Desktop Window Manager. Target applications include video or frame rate-based presentation applications. Applications that use Direct3D 9Ex Flip Mode Present reduce the system resource load when DWM is enabled. Present statistics enhancements associated with Flip Mode Present enable Direct3D 9Ex applications to better control the rate of presentation by providing real-time feedback and correction mechanisms. Detailed explanations and pointers to sample resources are included.
 
@@ -35,7 +38,7 @@ Present statistics are frame-timing information that applications can use to syn
 
 In Windows 7, Direct3D 9Ex-based applications that adopt Flip Model should use D3D9Ex APIs to obtain present statistics. When DWM is enabled, windowed mode and full-screen exclusive mode Direct3D 9Ex applications can expect the same present statistics information when using Flip Model. Direct3D 9Ex Flip Model present statistics enable applications to query for present statistics in real time, rather than after the frame has been shown on screen; the same present statistics information is available for windowed-mode Flip-Model enabled applications as full-screen applications; an added flag in D3D9Ex APIs allows Flip Model applications to effectively discard late frames at presentation time.
 
-Direct3D 9Ex Flip Model should be used by new video or frame rate-based presentation applications that target Windows 7. Because of the synchronization between DWM and the Direct3D 9Ex runtime, applications that use Flip Model should specify between 2 to 4 backbuffers to ensure smooth presentation. Those applications that use present statistics information will benefit from using Flip Model enabled present statistics enhancements.
+For an existing Direct3D 9Ex application targeting Windows 7, Flip Model provides presentation and timing improvements over the older blt model. Because of the synchronization between DWM and the Direct3D 9Ex runtime, applications that use Flip Model should specify between 2 to 4 backbuffers to ensure smooth presentation. Those applications that use present statistics information will benefit from using Flip Model enabled present statistics enhancements.
 
 ## Direct3D 9EX Flip Mode Presentation
 
@@ -571,7 +574,7 @@ On Windows 7, applications that display video or gauge frame rate during present
 
 ## Call to Action
 
-We encourage you to use Direct3D 9Ex Flip Model and its present statistics on Windows 7 when you create applications that attempt to synchronize presentation frame rate or recover from display glitches.
+When maintaining an existing Direct3D 9Ex application, use the version-specific guidance above to evaluate its presentation behavior. For new applications, use current [Direct3D 11](../direct3d11/atoc-dx-graphics-direct3d-11.md) or [Direct3D 12](../direct3d12/what-is-directx-12-.md) guidance and [DXGI flip-model presentation](../direct3ddxgi/for-best-performance--use-dxgi-flip-model.md) rather than choosing an API from this historical article.
 
 ## Related topics
 
