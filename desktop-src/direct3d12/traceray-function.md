@@ -62,7 +62,7 @@ An unsigned integer specifying the stride to multiply by *GeometryContributionTo
 
 `MissShaderIndex`
 
-An unsigned integer specifying the index of the miss shader within a shader table. Only the bottom 16 bits of this value are used; the implementation ignores all higher bits.
+An unsigned integer specifying the index of the miss shader within a shader table. Only the bottom 16 bits of this value are used; the implementation ignores all higher bits. The index must reference a valid shader table record after masking; for example, if the miss table contains record 1, a value of 0x10001 is valid because it masks to 1.
 
 `Ray`
 
