@@ -54,15 +54,15 @@ if(!((InstanceInclusionMask & InstanceMask) & 0xff)) { //ignore intersection }
 
 `RayContributionToHitGroupIndex`
 
-An unsigned integer specifying the offset to add into addressing calculations within shader tables for hit group indexing.  Only the bottom 4 bits of this value are used.
+An unsigned integer specifying the offset to add into addressing calculations within shader tables for hit group indexing.  Only the bottom 4 bits of this value are used; the implementation ignores all higher bits.
 
 `MultiplierForGeometryContributionToHitGroupIndex`
 
-An unsigned integer specifying the stride to multiply by *GeometryContributionToHitGroupIndex*, which is just the 0 based index the geometry was supplied by the app into its bottom-level acceleration structure. Only the bottom 16 bits of this multiplier value are used.
+An unsigned integer specifying the stride to multiply by *GeometryContributionToHitGroupIndex*, which is just the 0 based index the geometry was supplied by the app into its bottom-level acceleration structure. Only the bottom 4 bits of this multiplier value are used; the implementation ignores all higher bits. For example, a value of 0x10 behaves as 0.
 
 `MissShaderIndex`
 
-An unsigned integer specifying the index of the miss shader within a shader table.
+An unsigned integer specifying the index of the miss shader within a shader table. Only the bottom 16 bits of this value are used; the implementation ignores all higher bits.
 
 `Ray`
 
