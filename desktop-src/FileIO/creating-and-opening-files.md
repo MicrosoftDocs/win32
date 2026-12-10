@@ -55,7 +55,7 @@ The following table illustrates the valid combinations of two calls to [CreateFi
 | **GENERIC_READ**, **GENERIC_WRITE**, **FILE_SHARE_WRITE** | - **GENERIC_WRITE**, **FILE_SHARE_READ**, **FILE_SHARE_WRITE** | 
 | **GENERIC_READ**, **GENERIC_WRITE**, **FILE_SHARE_READ**, **FILE_SHARE_WRITE** | - **GENERIC_READ**, **FILE_SHARE_READ**, **FILE_SHARE_WRITE**<br/>- **GENERIC_WRITE**, **FILE_SHARE_READ**, **FILE_SHARE_WRITE**<br/>- **GENERIC_READ**, **GENERIC_WRITE**, **FILE_SHARE_READ**, **FILE_SHARE_WRITE** | 
 
-In addition to the standard file attributes, you can also specify security attributes by including a pointer to a [SECURITY\_ATTRIBUTES](/previous-versions/windows/desktop/legacy/aa379560(v=vs.85)) structure as the fourth parameter of [CreateFile](/windows/win32/api/FileAPI/nf-fileapi-createfilea). However, the underlying file system must support security for this to have any effect (for example, the NTFS file system supports it but the various FAT file systems do not). For more information about security attributes, see [Access Control](/windows/win32/SecAuthZ/access-control).
+In addition to the standard file attributes, you can also specify security attributes by including a pointer to a [SECURITY\_ATTRIBUTES](/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes) structure as the fourth parameter of [CreateFile](/windows/win32/api/FileAPI/nf-fileapi-createfilea). However, the underlying file system must support security for this to have any effect (for example, the NTFS file system supports it but the various FAT file systems do not). For more information about security attributes, see [Access Control](/windows/win32/SecAuthZ/access-control).
 
 An application creating a new file can supply an optional handle to a template file, from which [CreateFile](/windows/win32/api/FileAPI/nf-fileapi-createfilea) takes file attributes and extended attributes for creation of the new file.
 
@@ -76,7 +76,7 @@ When creating or opening a new file when a file with that name does not already 
 - Combines the file attributes and flags specified by *dwFlagsAndAttributes* with **FILE\_ATTRIBUTE\_ARCHIVE**.
 - Sets the file length to zero.
 - Copies the extended attributes supplied by the template file to the new file if the *hTemplateFile* parameter is specified (this overrides all **FILE\_ATTRIBUTE\_\*** flags specified earlier).
-- Sets the inherit flag specified by the **bInheritHandle** member and the security descriptor specified by the **lpSecurityDescriptor** member of the *lpSecurityAttributes* parameter ([SECURITY\_ATTRIBUTES](/previous-versions/windows/desktop/legacy/aa379560(v=vs.85)) structure), if supplied.
+- Sets the inherit flag specified by the **bInheritHandle** member and the security descriptor specified by the **lpSecurityDescriptor** member of the *lpSecurityAttributes* parameter ([SECURITY\_ATTRIBUTES](/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes) structure), if supplied.
 
 When creating a new file even if a file of the same name already exists (*dwCreationDisposition* set to **CREATE\_ALWAYS**), the [CreateFile](/windows/win32/api/FileAPI/nf-fileapi-createfilea) function performs the following actions:
 
@@ -84,7 +84,7 @@ When creating a new file even if a file of the same name already exists (*dwCrea
 -   Combines the file attributes and flags specified by *dwFlagsAndAttributes* with **FILE\_ATTRIBUTE\_ARCHIVE** and the existing file attributes.
 -   Sets the file length to zero (that is, any data that was in the file is no longer available and the file is empty).
 -   Copies the extended attributes supplied by the template file to the new file if the *hTemplateFile* parameter is specified (this overrides all **FILE\_ATTRIBUTE\_\*** flags specified earlier).
--   Sets the inherit flag specified by the **bInheritHandle** member of the *lpSecurityAttributes* parameter ([SECURITY\_ATTRIBUTES](/previous-versions/windows/desktop/legacy/aa379560(v=vs.85)) structure) if supplied, but ignores the **lpSecurityDescriptor** member of the **SECURITY\_ATTRIBUTES** structure.
+-   Sets the inherit flag specified by the **bInheritHandle** member of the *lpSecurityAttributes* parameter ([SECURITY\_ATTRIBUTES](/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes) structure) if supplied, but ignores the **lpSecurityDescriptor** member of the **SECURITY\_ATTRIBUTES** structure.
 -   If otherwise successful (that is, [CreateFile](/windows/win32/api/FileAPI/nf-fileapi-createfilea) returns a valid handle), calling [GetLastError](/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror) will yield the code **ERROR\_ALREADY\_EXISTS**, even though for this particular use-case it is not actually an error as such (if you intended to create a "new" (empty) file in place of the existing one).
 
 When opening an existing file (*dwCreationDisposition* set to either **OPEN\_EXISTING**, **OPEN\_ALWAYS**, or **TRUNCATE\_EXISTING**), the [CreateFile](/windows/win32/api/FileAPI/nf-fileapi-createfilea) function performs the following actions:
@@ -93,7 +93,7 @@ When opening an existing file (*dwCreationDisposition* set to either **OPEN\_EXI
 - Combines the file flags (**FILE\_FLAG\_\***) specified by *dwFlagsAndAttributes* with existing file attributes, and ignores any file attributes (**FILE\_ATTRIBUTE\_\***) specified by *dwFlagsAndAttributes*.
 - Sets the file length to zero only if *dwCreationDisposition* is set to **TRUNCATE\_EXISTING**, otherwise the current file length is maintained and the file is opened as-is.
 - Ignores the *hTemplateFile* parameter.
-- Sets the inherit flag specified by the **bInheritHandle** member of the *lpSecurityAttributes* parameter ([SECURITY\_ATTRIBUTES](/previous-versions/windows/desktop/legacy/aa379560(v=vs.85)) structure) if supplied, but ignores the **lpSecurityDescriptor** member of the **SECURITY\_ATTRIBUTES** structure.
+- Sets the inherit flag specified by the **bInheritHandle** member of the *lpSecurityAttributes* parameter ([SECURITY\_ATTRIBUTES](/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes) structure) if supplied, but ignores the **lpSecurityDescriptor** member of the **SECURITY\_ATTRIBUTES** structure.
 
 ## File Attributes and Directories
 
