@@ -3,7 +3,7 @@ title: Using Resources
 description: This section contains code related to resource programming tasks.
 ms.assetid: 73678045-1518-46cd-ab55-5d272852ba73
 ms.topic: how-to
-ms.date: 05/31/2018
+ms.date: 12/10/2026
 ---
 
 # Using Resources
@@ -126,23 +126,23 @@ The [Updating Resources](#updating-resources) code follows a similar pattern for
 ```C++
 HANDLE g_hFile;   // global handle to resource info file
 // Declare callback functions.
-BOOL EnumTypesFunc(
+BOOL CALLBACK EnumTypesFunc(
        HMODULE hModule,
        LPTSTR lpType,
-       LONG lParam);
+       LONG_PTR lParam);
    
-BOOL EnumNamesFunc(
+BOOL CALLBACK EnumNamesFunc(
        HMODULE hModule,
        LPCTSTR lpType,
        LPTSTR lpName,
-       LONG lParam);
+       LONG_PTR lParam);
    
-BOOL EnumLangsFunc(
+BOOL CALLBACK EnumLangsFunc(
        HMODULE hModule,
        LPCTSTR lpType,
        LPCTSTR lpName,
        WORD wLang,
-       LONG lParam);
+       LONG_PTR lParam);
 ```
 
 
@@ -200,7 +200,7 @@ WriteFile(g_hFile,       // file to hold resource info
     NULL);               // no overlapped I/O
 
 EnumResourceTypes(hExe,              // module handle
-    (ENUMRESTYPEPROC)EnumTypesFunc,  // callback function
+    EnumTypesFunc,                   // callback function
     0);                              // extra parameter
 
 // Unload the executable file whose resources were
@@ -214,13 +214,13 @@ CloseHandle(g_hFile);
 
 
 ```C++
-//    FUNCTION: EnumTypesFunc(HANDLE, LPSTR, LONG)
+//    FUNCTION: EnumTypesFunc(HMODULE, LPTSTR, LONG_PTR)
 //
 //    PURPOSE:  Resource type callback
-BOOL EnumTypesFunc(
+BOOL CALLBACK EnumTypesFunc(
         HMODULE hModule,  // module handle
         LPTSTR lpType,    // address of resource type
-        LONG lParam)      // extra parameter, could be
+        LONG_PTR lParam)  // extra parameter, could be
                           // used for error checking
 {
     TCHAR szBuffer[80];  // print buffer for info file
@@ -261,20 +261,20 @@ BOOL EnumTypesFunc(
     // Find the names of all resources of type lpType.
     EnumResourceNames(hModule,
         lpType,
-        (ENUMRESNAMEPROC)EnumNamesFunc,
+        EnumNamesFunc,
         0);
 
     return TRUE;
 }
 
-//    FUNCTION: EnumNamesFunc(HANDLE, LPSTR, LPSTR, LONG)
+//    FUNCTION: EnumNamesFunc(HMODULE, LPCTSTR, LPTSTR, LONG_PTR)
 //
 //    PURPOSE:  Resource name callback
-BOOL EnumNamesFunc(
+BOOL CALLBACK EnumNamesFunc(
         HMODULE hModule,  // module handle
         LPCTSTR lpType,   // address of resource type
         LPTSTR lpName,    // address of resource name
-        LONG lParam)      // extra parameter, could be
+        LONG_PTR lParam)  // extra parameter, could be
                           // used for error checking
 {
     TCHAR szBuffer[80];  // print buffer for info file
@@ -317,21 +317,21 @@ BOOL EnumNamesFunc(
     EnumResourceLanguages(hModule,
         lpType,
         lpName,
-        (ENUMRESLANGPROC)EnumLangsFunc,
+        EnumLangsFunc,
         0);
 
     return TRUE;
 }
 
-//    FUNCTION: EnumLangsFunc(HANDLE, LPSTR, LPSTR, WORD, LONG)
+//    FUNCTION: EnumLangsFunc(HMODULE, LPCTSTR, LPCTSTR, WORD, LONG_PTR)
 //
 //    PURPOSE:  Resource language callback
-BOOL EnumLangsFunc(
+BOOL CALLBACK EnumLangsFunc(
         HMODULE hModule, // module handle
         LPCTSTR lpType,  // address of resource type
         LPCTSTR lpName,  // address of resource name
         WORD wLang,      // resource language
-        LONG lParam)     // extra parameter, could be
+        LONG_PTR lParam) // extra parameter, could be
                          // used for error checking
 {
     HRSRC hResInfo;
