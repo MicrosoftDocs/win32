@@ -3,7 +3,7 @@ description: The Windows operating system provides mechanisms for facilitating c
 title: Interprocess communications
 ms.assetid: ad3fb0d9-d0ab-479e-b9a6-22a463b6728c
 ms.topic: concept-article
-ms.date: 02/13/2024
+ms.date: 12/10/2026
 ---
 
 # Interprocess communications
@@ -113,4 +113,4 @@ Beginning in Windows Insider Build 17063, you can use the unix socket (AF_UNIX) 
 
 ## The deprecation of the Remote Mailslot protocol
 
-As of Windows 11 Insider Preview Build 25314 and Windows Server Preview Build 25314, we've started disabling the Remote Mailslot protocol by default. This is a precursor to deprecation and eventual removal from Windows. For more info, see the blog post [The beginning of the end of Remote Mailslots as part of Windows Insider](https://techcommunity.microsoft.com/t5/storage-at-microsoft/the-beginning-of-the-end-of-remote-mailslots-as-part-of-windows/ba-p/3762048).
+Remote Mailslots are deprecated. The protocol was first disabled by default in Windows 11 Insider Preview Build 25314. For current lifecycle information, see [Deprecated features in the Windows client](/windows/whats-new/deprecated-features) and [Features removed or no longer developed in Windows Server](/windows-server/get-started/removed-deprecated-features-windows-server).
