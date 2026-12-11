@@ -3,7 +3,7 @@ description: The WM\_NCPAINT message is sent to a window when its frame must be 
 ms.assetid: d8a2a8b9-2c5d-484c-be09-67eb33de67c0
 title: WM_NCPAINT message (Winuser.h)
 ms.topic: reference
-ms.date: 05/31/2018
+ms.date: 12/11/2026
 ---
 
 # WM\_NCPAINT message
@@ -31,7 +31,7 @@ LRESULT CALLBACK WindowProc(
 *wParam* 
 </dt> <dd>
 
-A handle to the update region of the window. The update region is clipped to the window frame.
+A handle to the update region of the window. The update region is clipped to the window frame. When *wParam* is 1, the entire window frame needs to be updated.
 
 </dd> <dt>
 
