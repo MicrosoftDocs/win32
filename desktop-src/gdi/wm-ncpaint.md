@@ -31,7 +31,7 @@ LRESULT CALLBACK WindowProc(
 *wParam* 
 </dt> <dd>
 
-A handle to the update region of the window. The update region is clipped to the window frame.
+A handle to the update region of the window. The update region is clipped to the window frame. When wParam is 1, the entire window frame needs to be updated.
 
 </dd> <dt>
 
