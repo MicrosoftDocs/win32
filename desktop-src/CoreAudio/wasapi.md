@@ -3,12 +3,35 @@ description: About WASAPI
 ms.assetid: 452b9725-b0b9-4888-bbb5-a23e0067e840
 title: About WASAPI
 ms.topic: concept-article
-ms.date: 07/24/2025
+ms.date: 12/14/2026
 ---
 
 # About WASAPI
 
 The Windows Audio Session API (WASAPI) enables client applications to manage the flow of audio data between the application and an [audio endpoint device](audio-endpoint-devices.md).
+
+> [!IMPORTANT]
+> **Choosing the right audio API:** WASAPI provides the lowest-level access to the audio engine but also requires the most code. Consider these alternatives first:
+>
+> | API | Best for | Complexity |
+> |-----|----------|------------|
+> | [**MediaPlayer**](/uwp/api/Windows.Media.Playback.MediaPlayer) (WinRT) | Simple playback from files/streams, background audio | Lowest |
+> | [**AudioGraph**](/uwp/api/Windows.Media.Audio.AudioGraph) (WinRT) | Mixing, effects, real-time audio routing | Medium |
+> | **WASAPI** (this API) | Exclusive-mode access, pro audio, custom audio engines, lowest latency | Highest |
+>
+> Use WASAPI when you need direct control over buffer sizes, exclusive-mode device access, or the lowest latency the device supports (via [**IAudioClient3**](/windows/desktop/api/Audioclient/nn-audioclient-iaudioclient3), whose minimum shared-mode period is device-, driver-, and format-dependent — commonly around 1 ms or higher, not sub-millisecond).
+
+## Shared mode vs. exclusive mode
+
+WASAPI supports two access modes:
+
+| Mode | Behavior | Use case |
+|------|----------|----------|
+| **Shared mode** (`AUDCLNT_SHAREMODE_SHARED`) | The audio engine mixes your stream with other applications. Your client selects a supported stream format; **IAudioClient3** also lets it request a supported engine period. | Most applications — media playback, games, communications. |
+| **Exclusive mode** (`AUDCLNT_SHAREMODE_EXCLUSIVE`) | Your application has exclusive access to the endpoint, without mixing with other applications. Direct hardware-buffer sharing depends on the device and driver. | Professional audio workstations, measurement tools, low-latency synthesizers. |
+
+> [!NOTE]
+> Shared mode is the correct choice for the vast majority of applications. Exclusive mode locks out all other audio on the endpoint and is not supported on all devices. Starting with Windows 10, shared mode with [**IAudioClient3::InitializeSharedAudioStream**](/windows/desktop/api/Audioclient/nf-audioclient-iaudioclient3-initializesharedaudiostream) can achieve very low latency without exclusive access.
 
 The WASAPI interfaces are defined in the header files, Audioclient.h and Audiopolicy.h.
 
@@ -52,6 +75,13 @@ WASAPI clients that require notification of session-related events should implem
 | [**IAudioSessionEvents**](/windows/desktop/api/Audiopolicy/nn-audiopolicy-iaudiosessionevents) | Provides notifications of session-related events such as changes in the volume level, display name, and session state. |
 
 ## Related topics
+
+> [!IMPORTANT]
+> **Common implementation pitfalls:**
+>
+> - **Initialize COM on each thread that uses WASAPI.** Call [**CoInitializeEx**](/windows/desktop/api/combaseapi/nf-combaseapi-coinitializeex) with the apartment model appropriate for that thread. On Windows 8, the first use of **IAudioClient** to access an audio device should be on an STA thread; first use on an MTA thread can cause undefined behavior. See [**IAudioClient::Initialize**](/windows/desktop/api/Audioclient/nf-audioclient-iaudioclient-initialize).
+> - **Handle device invalidation.** Audio devices can be disconnected at any time. Always handle the `AUDCLNT_E_DEVICE_INVALIDATED` error (see [Recovering from an Invalid-Device Error](recovering-from-an-invalid-device-error.md)) and register an [**IMMNotificationClient**](/windows/desktop/api/Mmdeviceapi/nn-mmdeviceapi-immnotificationclient) to detect device changes.
+> - **Use appropriate buffer sizes.** Don't hard-code buffer durations. For low-latency shared mode, call [**IAudioClient3::GetSharedModeEnginePeriod**](/windows/win32/api/audioclient/nf-audioclient-iaudioclient3-getsharedmodeengineperiod) for the stream format. Pass **InitializeSharedAudioStream** a period in frames that is an integer multiple of the returned fundamental period and within the returned minimum and maximum. For exclusive mode, [**IAudioClient::GetDevicePeriod**](/windows/desktop/api/Audioclient/nf-audioclient-iaudioclient-getdeviceperiod) returns the device's minimum scheduling period; follow the buffer and periodicity requirements of **IAudioClient::Initialize**. Buffer sizes that are too small cause glitching; sizes that are too large add unnecessary latency.
 
 [Stream Management](stream-management.md)
 
