@@ -3,7 +3,7 @@ description: The service control manager (SCM) maintains a database of installed
 ms.assetid: a3af8340-d367-417b-9759-7282edf1d694
 title: About Services
 ms.topic: concept-article
-ms.date: 07/16/2026
+ms.date: 12/14/2026
 ---
 
 # About Services
@@ -41,6 +41,19 @@ The following types of programs use the functions provided by the SCM.
 
 
  
+
+## Modern best practices
+
+> [!IMPORTANT]
+> When developing a new Windows service, follow these guidelines for isolation, security, and reliability:
+
+| Area | Recommendation |
+|------|----------------|
+| **Service type** | Use `SERVICE_WIN32_OWN_PROCESS` so each service runs in its own process. This provides fault isolation, simplifies debugging, and enables per-service security policies. Use `SERVICE_WIN32_SHARE_PROCESS` only for tightly-coupled services that must share state in-process. |
+| **Service account** | Apply the principle of least privilege. Prefer [LocalService](localservice-account.md) (no network credentials) or [NetworkService](networkservice-account.md) (presents machine credentials on the network) over [LocalSystem](localsystem-account.md). LocalSystem has extensive privileges and should only be used when the service requires them (for example, services that must access objects that don't grant access to lower-privilege accounts). |
+| **Recovery actions** | Configure automatic recovery actions ([**ChangeServiceConfig2**](/windows/desktop/api/Winsvc/nf-winsvc-changeserviceconfig2a) with `SERVICE_CONFIG_FAILURE_ACTIONS`) so the SCM restarts your service after a crash without administrator intervention. |
+| **Startup type** | Prefer [Service Trigger Events](service-trigger-events.md) so the service starts only when needed, consistent with the trigger-start guidance earlier on this page. For services required during boot, use `SERVICE_AUTO_START` without delayed auto-start. If a service must start automatically but can tolerate starting later, enable delayed auto-start via [**ChangeServiceConfig2**](/windows/desktop/api/Winsvc/nf-winsvc-changeserviceconfig2a) with `SERVICE_CONFIG_DELAYED_AUTO_START_INFO` (set `SERVICE_DELAYED_AUTO_START_INFO.fDelayedAutostart = TRUE`). Delayed services start after other auto-start services, with no guaranteed start time. |
+| **Preshutdown handling** | Reserve preshutdown handling for essential cleanup that cannot finish during normal shutdown. To opt in, include `SERVICE_ACCEPT_PRESHUTDOWN` in `SERVICE_STATUS.dwControlsAccepted` when calling [**SetServiceStatus**](/windows/win32/api/winsvc/nf-winsvc-setservicestatus), and handle `SERVICE_CONTROL_PRESHUTDOWN`. If you need a different preshutdown timeout, configure it through **ChangeServiceConfig2** with `SERVICE_CONFIG_PRESHUTDOWN_INFO`. This blocks system shutdown until the service stops or its preshutdown timeout expires. See [Service Control Handler Function](service-control-handler-function.md). |
 
 This overview discusses the following topics:
 
