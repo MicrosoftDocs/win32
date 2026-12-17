@@ -2,14 +2,11 @@
 description: Learn to implement the end-to-end workflow for performing key exchange using the Module-Lattice-Based Key Encapsulation Mechanism (ML-KEM) algorithm with Microsoft's CNG API.
 title: Using ML-KEM with CNG for Key Exchange
 ms.topic: how-to
-ms.date: 05/16/2025
+ms.date: 12/17/2026
 # Customer intent: As a Windows developer, I want to understand how to use the ML-KEM algorithm for key exchange using CNG.
 ---
 
 # Using ML-KEM with CNG
-
-> [!NOTE]
-> Some information relates to a prerelease product which may be substantially modified before it's commercially released. Microsoft makes no warranties, express or implied, with respect to the information provided here. The feature described in this topic is available in pre-release versions of the [Windows Insider Preview](https://www.microsoft.com/software-download/windowsinsiderpreviewSDK).
 
 This article provides a guide to implementing the end-to-end workflow for performing a key exchange using the Module-Lattice-Based Key Encapsulation Mechanism (ML-KEM) algorithm with Microsoft's CNG API.
 
