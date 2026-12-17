@@ -273,15 +273,26 @@ Represents the padding scheme of the RSA algorithm provider. This data type is a
 L"ParameterSetName"
 </dt> <dt>
 
-This identifier must be set on BCrypt ML-DSA and ML-KEM keys before they can be finalized. The property can be set to one of the following values.
+This identifier must be set on BCrypt ML-DSA, Composite-ML-DSA, ML-KEM, and Composite-ML-KEM keys before they can be finalized. The property can be set to one of the following values.
 
-PQ-DSA property values for **BCRYPT_PARAMETER_SET_NAME**:
+ML-DSA property values for **BCRYPT_PARAMETER_SET_NAME**:
 
 | Identifier                        | Value   |
 |-----------------------------------|---------|
 | **BCRYPT_MLDSA_PARAMETER_SET_44** | `L"44"` |
 | **BCRYPT_MLDSA_PARAMETER_SET_65** | `L"65"` |
 | **BCRYPT_MLDSA_PARAMETER_SET_87** | `L"87"` |
+
+Composite-ML-DSA property values for **BCRYPT_PARAMETER_SET_NAME**:
+
+| Identifier                                                     | Value                                                                                 |
+|----------------------------------------------------------------|---------------------------------------------------------------------------------------|
+| **BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_44_ECDSA_P256_SHA256**  | `L"44-ECDSA-P256-SHA256"`                                                             |
+| **BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_65_ECDSA_P256_SHA512**  | `L"65-ECDSA-P256-SHA512"`                                                             |
+| **BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_65_ECDSA_P384_SHA512**  | `L"65-ECDSA-P384-SHA512"`                                                             |
+| **BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_87_ECDSA_P384_SHA512**  | `L"87-ECDSA-P384-SHA512"`                                                             |
+| **BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_87_ECDSA_P521_SHA512**  | `L"87-ECDSA-P521-SHA512"` **Note:** This identifier is part of a prerelease product.  |
+| **BCRYPT_COMPOSITE_MLDSA_PARAMETER_SET_87_RSA4096_PSS_SHA512** | `L"87-RSA4096-PSS-SHA512"` **Note:** This identifier is part of a prerelease product. |
 
 ML-KEM property values for **BCRYPT_PARAMETER_SET_NAME**:
 
@@ -290,6 +301,14 @@ ML-KEM property values for **BCRYPT_PARAMETER_SET_NAME**:
 | **BCRYPT_MLKEM_PARAMETER_SET_512**  | `L"512"`  |
 | **BCRYPT_MLKEM_PARAMETER_SET_768**  | `L"768"`  |
 | **BCRYPT_MLKEM_PARAMETER_SET_1024** | `L"1024"` |
+
+Composite-ML-KEM property values for **BCRYPT_PARAMETER_SET_NAME**:
+
+| Identifier                                          | Value           |
+|-----------------------------------------------------|-----------------|
+| **BCRYPT_COMPOSITE_MLKEM_PARAMETER_SET_768_P256**   | `L"768-P256"`   |
+| **BCRYPT_COMPOSITE_MLKEM_PARAMETER_SET_768_X25519** | `L"768-X25519"` |
+| **BCRYPT_COMPOSITE_MLKEM_PARAMETER_SET_1024_P384**  | `L"1024-P384"`  |
 
 </dt> </dl> </dd> <dt>
 
