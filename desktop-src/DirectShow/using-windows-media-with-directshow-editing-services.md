@@ -24,10 +24,9 @@ To use DES with Windows Media files, the following DES objects require the softw
 
 -   The render engine, for previewing or file writing.
 -   The MediaDet object, to get video frames or media types from ASF files.
--   ![Important]  
-    > Do not use the Smart Render Engine to read or write Windows Media files. Always use the Basic Render Engine (CLSID\_RenderEngine).
 
-     
+> [!IMPORTANT]
+> Do not use the Smart Render Engine to read or write Windows Media files. Always use the Basic Render Engine (CLSID\_RenderEngine).
 
 To give an object the software key, query that object for the **IObjectWithSite** interface and call **IObjectWithSite::SetSite** with a pointer to your key provider. For example, the following code provides the software key to the render engine:
 
