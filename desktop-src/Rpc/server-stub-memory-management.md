@@ -76,7 +76,7 @@ Cases can arise where the server stub allocates memory for parameter data marked
 -   The data is defined by a structure whose memory alignment is smaller than the natural alignment, contains any of the above data types, or has trailing byte padding. For example, the following complex data structure has forced 2-byte alignment and has padding at the end.
 
     ``` syntax
-#pragma pack(2)
+    #pragma pack(2)
     typedef struct ComplexPackedStructure
     {
         char c;  

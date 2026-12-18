@@ -57,14 +57,13 @@ To test a [*GINA*](/windows/desktop/SecGloss/g-gly) DLL, use the Winlogon.exe fr
                 CurrentVersion
                    Image File Execution Options
                       winlogon.exe
-                         Debugger = ntsd -d<dl>
-    <dt>
-
-                     Data type
-</dt>
-    <dd>                     REG_SZ</dd>
-    </dl>
+                         Debugger = ntsd -d
     ```
+
+    <dl>
+    <dt>Data type</dt>
+    <dd>REG_SZ</dd>
+    </dl>
 
 > [!NOTE]
 > You must use the Windows symbolic debugger (NTSD) to debug Winlogon.

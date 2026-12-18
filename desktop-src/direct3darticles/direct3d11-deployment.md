@@ -47,7 +47,7 @@ Windows 8.1 and Windows Server 2012 R2 ship with the Direct3D 11.2 API built 
 
 ## Direct3D 11.1
 
-Windows 8 and Windows Server 2012 ship with the [Direct3D 11.1 API](/windows/desktop/direct3d11/direct3d-11-1-features) built in. Partial support for the Direct3D 11.1 API is available on Windows 7 or Windows Server 2008 R2 with the [Platform Update for Windows 7](https://support.microsoft.com/kb/2670838) installed. For more info about the Platform Update for Windows 7, see [Platform Update for Windows 7](platform-update-for-windows-7.md).
+Windows 8 and Windows Server 2012 ship with the [Direct3D 11.1 API](/windows/desktop/direct3d11/direct3d-11-1-features) built in. Partial support for the Direct3D 11.1 API is available on Windows 7 or Windows Server 2008 R2 with the Platform Update for Windows 7 installed. For more info about the Platform Update for Windows 7, see [Platform Update for Windows 7](platform-update-for-windows-7.md).
 
 ## D3D11InstallHelper.dll
 
@@ -161,21 +161,21 @@ Handling the Direct3D 11 deployment from InstallShield's InstallScript is easily
 4.  Paste the following InstallScript into the file near the top:
 
     ``` syntax
-#define D3D11IH_STATUS_INSTALLED       0
-#define D3D11IH_STATUS_NOT_SUPPORTED   1
-#define D3D11IH_STATUS_REQUIRES_UPDATE 2
-#define D3D11IH_STATUS_NEED_LATEST_SP  3
-#define D3D11IH_STATUS_ERROR           -1
+    #define D3D11IH_STATUS_INSTALLED       0
+    #define D3D11IH_STATUS_NOT_SUPPORTED   1
+    #define D3D11IH_STATUS_REQUIRES_UPDATE 2
+    #define D3D11IH_STATUS_NEED_LATEST_SP  3
+    #define D3D11IH_STATUS_ERROR           -1
     prototype NUMBER D3D11InstallHelper.CheckDirect3D11StatusIS();
 
-#define D3D11IH_RESULT_SUCCESS                0
-#define D3D11IH_RESULT_SUCCESS_REBOOT         1
-#define D3D11IH_RESULT_NOT_SUPPORTED          2
-#define D3D11IH_RESULT_UPDATE_NOT_FOUND       3
-#define D3D11IH_RESULT_UPDATE_DOWNLOAD_FAILED 4
-#define D3D11IH_RESULT_UPDATE_INSTALL_FAILED  5
-#define D3D11IH_RESULT_WU_SERVICE_ERROR       6
-#define D3D11IH_RESULT_ERROR                  -1
+    #define D3D11IH_RESULT_SUCCESS                0
+    #define D3D11IH_RESULT_SUCCESS_REBOOT         1
+    #define D3D11IH_RESULT_NOT_SUPPORTED          2
+    #define D3D11IH_RESULT_UPDATE_NOT_FOUND       3
+    #define D3D11IH_RESULT_UPDATE_DOWNLOAD_FAILED 4
+    #define D3D11IH_RESULT_UPDATE_INSTALL_FAILED  5
+    #define D3D11IH_RESULT_WU_SERVICE_ERROR       6
+    #define D3D11IH_RESULT_ERROR                  -1
     prototype NUMBER D3D11InstallHelper.DoUpdateForDirect3D11IS(BOOL);
     ```
 
