@@ -26,7 +26,7 @@ For scripting, gets the results that were returned the last time the registered 
 
 
 ```VB
-RegisteredTask.LastTaskResult As String
+RegisteredTask.LastTaskResult As Long
 ```
 
 
@@ -34,6 +34,17 @@ RegisteredTask.LastTaskResult As String
 ## Property value
 
 The results that were returned the last time the registered task was run.
+
+## Remarks
+
+For a task with one action that runs a program, this property is the exit code of that program's process, once the process exits on its own. Exit codes of the processes that it starts aren't recorded. The Task Scheduler also records its own values here, for example:
+
+- **SCHED\_S\_TASK\_HAS\_NOT\_RUN** (0x00041303) before the task's first run.
+- **SCHED\_S\_TASK\_RUNNING** (0x00041301) while the task runs.
+- **SCHED\_S\_TASK\_TERMINATED** (0x00041306) after the task was ended while it ran, such as with `schtasks /end`.
+- An HRESULT if the action couldn't be started, such as 0x80070002 when the program isn't found.
+
+A program can also exit with one of these values, so use the [**State**](registeredtask-state.md) property to tell whether the task is running. For more about these values, see [Task Scheduler Error and Success Constants](task-scheduler-error-and-success-constants.md).
 
 ## Requirements
 
