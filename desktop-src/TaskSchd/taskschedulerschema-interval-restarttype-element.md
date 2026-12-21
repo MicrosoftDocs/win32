@@ -1,6 +1,6 @@
 ---
 title: Interval (restartType) Element
-description: Specifies how long the Task Scheduler will attempt to restart the task.
+description: Specifies how long the Task Scheduler waits between attempts to restart the task.
 ms.assetid: 00b8fcbb-5be8-4bf1-92a0-2afd2a50f8e1
 keywords:
 - Interval element Task Scheduler
@@ -17,7 +17,7 @@ api_location:
 
 # Interval (restartType) Element
 
-Specifies how long the Task Scheduler will attempt to restart the task. The format for this string is `P<days>DT<hours>H<minutes>M<seconds>S` (for example, "PT5M" is 5 minutes, "PT1H" is 1 hour, and "PT20M" is 20 minutes). The maximum time allowed is 31 days, and the minimum time allowed is 1 minute.
+Specifies how long the Task Scheduler waits between attempts to restart the task. The format for this string is `P<days>DT<hours>H<minutes>M<seconds>S` (for example, "PT5M" is 5 minutes, "PT1H" is 1 hour, and "PT20M" is 20 minutes). The maximum time allowed is 31 days, and the minimum time allowed is 1 minute.
 
 ``` syntax
 <xs:element name="Interval">
@@ -44,7 +44,7 @@ The element is defined by the [**restartType**](taskschedulerschema-restarttype-
 
 | Element                                                                               | Derived from                                                       | Description                                                                                                     |
 |---------------------------------------------------------------------------------------|--------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| [**RestartOnFailure**](taskschedulerschema-restartonfailure-settingstype-element.md) | [**restartType**](taskschedulerschema-restarttype-complextype.md) | Specifies that the Task Scheduler will attempt to restart the task if the task fails for any reason.<br/> |
+| [**RestartOnFailure**](taskschedulerschema-restartonfailure-settingstype-element.md) | [**restartType**](taskschedulerschema-restarttype-complextype.md) | Specifies that the Task Scheduler will attempt to restart the task if the task fails to start.<br/> |
 
 
 

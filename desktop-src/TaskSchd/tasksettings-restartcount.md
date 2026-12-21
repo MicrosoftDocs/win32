@@ -39,6 +39,8 @@ The number of times that the Task Scheduler will attempt to restart the task.
 
 ## Remarks
 
+With **RestartCount** and **RestartInterval** set, the Task Scheduler attempts to restart a task that fails to start: if one of its start conditions isn't met, or if one of its actions can't be started. A nonzero exit code from an action's process doesn't by itself cause a restart.
+
 When reading or writing XML for a task, this setting is specified in the [**Count**](taskschedulerschema-count-restarttype-element.md) element of the Task Scheduler schema.
 
 ## Requirements

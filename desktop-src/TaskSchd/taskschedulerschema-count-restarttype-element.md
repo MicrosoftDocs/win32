@@ -41,13 +41,13 @@ The element is defined by the [**restartType**](taskschedulerschema-restarttype-
 
 | Element                                                                               | Derived from                                                       | Description                                                                                                     |
 |---------------------------------------------------------------------------------------|--------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| [**RestartOnFailure**](taskschedulerschema-restartonfailure-settingstype-element.md) | [**restartType**](taskschedulerschema-restarttype-complextype.md) | Specifies that the Task Scheduler will attempt to restart the task if the task fails for any reason.<br/> |
+| [**RestartOnFailure**](taskschedulerschema-restartonfailure-settingstype-element.md) | [**restartType**](taskschedulerschema-restarttype-complextype.md) | Specifies that the Task Scheduler will attempt to restart the task if the task fails to start.<br/> |
 
 
 
 ## Remarks
 
-If this element is specified, the [**Interval**](taskschedulerschema-interval-restarttype-element.md) element must also be specified to tell the Task Scheduler how long to attempt to restart the task.
+If this element is specified, the [**Interval**](taskschedulerschema-interval-restarttype-element.md) element must also be specified to tell the Task Scheduler how long to wait between attempts to restart the task.
 
 For C++ development, see [**RestartCount Property of ITaskSettings**](/windows/desktop/api/taskschd/nf-taskschd-itasksettings-get_restartcount).
 
