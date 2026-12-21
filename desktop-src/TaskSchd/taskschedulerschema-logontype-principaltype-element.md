@@ -47,7 +47,7 @@ For C++ development, the logon type for the principal is specified by the [**IPr
 
 This element (defined by the [**logonType**](taskschedulerschema-logontype-simpletype.md) simple type) must have one of the following values.
 
--   S4U: User must log on using a service for user (S4U) logon. When an S4U logon is used, no password is stored by the system and there is no access to the network or encrypted files.
+-   S4U: The service will log the user on using Service For User (S4U), and the task will run in a non-interactive desktop. When an S4U logon is used, no password is stored by the system and there is no access to the network or encrypted files.
 -   Password: User must log on using a password.
 -   InteractiveToken: User must already be logged on. The task will be run only in an existing interactive session.
 
