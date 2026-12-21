@@ -18,7 +18,7 @@ api_location:
 
 # AllowHardTerminate (settingsType) Element
 
-Specifies that the task may be terminated using TerminateProcess.
+Specifies that the task may be terminated using [**TerminateProcess**](/windows/desktop/api/processthreadsapi/nf-processthreadsapi-terminateprocess). The Task Scheduler service will try to close the running task by sending the [**WM\_CLOSE**](../winmsg/wm-close.md) notification, and if the task does not respond, the task will be terminated only if this element is set to true.
 
 ``` syntax
 <xs:element name="AllowHardTerminate"
@@ -41,6 +41,8 @@ The **AllowHardTerminate** element is defined by the [**settingsType**](tasksche
 
 
 ## Remarks
+
+When `schtasks /end` stops a task that runs a program, the [**WM\_CLOSE**](../winmsg/wm-close.md) notification goes to the top-level windows of the program's process. If that process doesn't exit shortly afterward, the service terminates it, if this element is set to true. The service doesn't end other processes itself, so processes that the program started can keep running after the task ends. If the program's console window closes as a result, Windows sends [**CTRL\_CLOSE\_EVENT**](/windows/console/handlerroutine) to every process attached to that console.
 
 For C++ development, see the [**AllowHardTerminate property of ITaskSettings**](/windows/desktop/api/taskschd/nf-taskschd-itasksettings-get_allowhardterminate).
 

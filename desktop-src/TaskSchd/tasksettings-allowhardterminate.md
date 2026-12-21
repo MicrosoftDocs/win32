@@ -39,6 +39,8 @@ If True, the task can be terminated by using [**TerminateProcess**](/windows/des
 
 ## Remarks
 
+When `schtasks /end` stops a task that runs a program, the [**WM\_CLOSE**](../winmsg/wm-close.md) notification goes to the top-level windows of the program's process. If that process doesn't exit shortly afterward, the service terminates it, if this property is set to true. The service doesn't end other processes itself, so processes that the program started can keep running after the task ends. If the program's console window closes as a result, Windows sends [**CTRL\_CLOSE\_EVENT**](/windows/console/handlerroutine) to every process attached to that console.
+
 When reading or writing XML for a task, this setting is specified in the [AllowHardTerminate](taskschedulerschema-allowhardterminate-settingstype-element.md) element of the Task Scheduler schema.
 
 ## Requirements
