@@ -58,7 +58,7 @@ Defines the child elements and sequence information for the [RestartOnFailure](t
 | Element                                                              | Type | Description                                        |
 |----------------------------------------------------------------------|------|----------------------------------------------------|
 | [**Count**](taskschedulerschema-count-restarttype-element.md)       |      | Number of attempts to restart the task.<br/> |
-| [**Interval**](taskschedulerschema-interval-restarttype-element.md) |      | How long to try to start the task.<br/>      |
+| [**Interval**](taskschedulerschema-interval-restarttype-element.md) |      | How long to wait between attempts to restart the task.<br/>      |
 
 
 

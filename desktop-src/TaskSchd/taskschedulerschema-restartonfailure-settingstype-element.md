@@ -1,6 +1,6 @@
 ---
 title: RestartOnFailure (settingsType) Element
-description: Specifies that the Task Scheduler will attempt to restart the task if the task fails for any reason.
+description: Specifies that the Task Scheduler will attempt to restart the task if the task fails to start.
 ms.assetid: c90d8c62-dd97-4ea6-bd87-37b0915e0b38
 keywords:
 - RestartOnFailure element Task Scheduler
@@ -17,7 +17,7 @@ api_location:
 
 # RestartOnFailure (settingsType) Element
 
-Specifies that the Task Scheduler will attempt to restart the task if the task fails for any reason.
+Specifies that the Task Scheduler will attempt to restart the task if the task fails to start: if one of its start conditions isn't met, or if one of its actions can't be started. A nonzero exit code from an action's process doesn't by itself cause a restart.
 
 ``` syntax
 <xs:element name="RestartOnFailure"
@@ -45,7 +45,7 @@ The **RestartOnFailure** element is defined by the [**settingsType**](taskschedu
 | Element                                                              | Type         | Description                                                                                        |
 |----------------------------------------------------------------------|--------------|----------------------------------------------------------------------------------------------------|
 | [**Count**](taskschedulerschema-count-restarttype-element.md)       | unsignedByte | Specifies the number of times that the Task Scheduler will attempt to restart the task.<br/> |
-| [**Interval**](taskschedulerschema-interval-restarttype-element.md) | duration     | Specifies how long the Task Scheduler will attempt to restart the task.<br/>                 |
+| [**Interval**](taskschedulerschema-interval-restarttype-element.md) | duration     | Specifies how long the Task Scheduler waits between attempts to restart the task.<br/>                 |
 
 
 
