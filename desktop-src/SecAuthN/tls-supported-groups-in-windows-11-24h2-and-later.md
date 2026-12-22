@@ -58,6 +58,8 @@ To add supported groups or change the default priority order, either deploy a gr
 
 - To use PowerShell, see [TLS cmdlets](/powershell/module/tls) for a complete list of TLS cmdlet syntax and descriptions.
 
+> [!IMPORTANT]
+> Use the supported group strings exactly as they appear in the tables in this article. `Enable-TlsEccCurve` doesn't validate the name it's given. A name that isn't in these tables, such as the IANA name `X25519MLKEM768` instead of `x25519_mlkem768`, is accepted and is listed by `Get-TlsEccCurve`, but Schannel doesn't offer that group. To confirm that a group is enabled, check the supported_groups extension in the TLS ClientHello.
 
 
 ## See Also
