@@ -3,7 +3,7 @@ title: Security Contexts for Tasks
 description: Tasks are registered and run under a specific security context.
 ms.assetid: be86eb9f-f6ec-4dce-afe8-e3314a74062a
 ms.topic: reference
-ms.date: 05/31/2018
+ms.date: 12/30/2026
 ---
 
 # Security Contexts for Tasks
@@ -46,7 +46,9 @@ When you register a task from an account that is a member of the Administrators 
 
 You cannot use a user group as the security context of a task when you register the task using the TASK\_LOGON\_S4U flag or the TASK\_LOGON\_PASSWORD flag in the [**RegisterTask**](/windows/desktop/api/taskschd/nf-taskschd-itaskfolder-registertask) or [**RegisterTaskDefinition**](/windows/desktop/api/taskschd/nf-taskschd-itaskfolder-registertaskdefinition) method.
 
-When you register a task from a user account that is not a member of the Administrators group, then you do not need to specify a password when registering the task if you register the task to run under the security context of your account and you use the interactive logon type. On the local computer, you cannot register a task for your own account with the TASK\_LOGON\_S4U flag, with or without a password. Otherwise, you need to specify a password when registering the task. Also, you cannot register the task using the Local Service account or by using a group for the task's security context.
+When you register a task from a user account that is not a member of the Administrators group, then you do not need to specify a password when registering the task if you register the task to run under the security context of your account and you use the interactive logon type. Otherwise, you need to specify a password when registering the task. Also, you cannot register the task using the Local Service account or by using a group for the task's security context.
+
+On the local computer, a user account that isn't a member of the Administrators group cannot register a task for its own account with the TASK\_LOGON\_S4U flag, with or without a password.
 
 A member of the Administrators group, registering a task on the local computer, can register a task for its own account with the TASK\_LOGON\_S4U flag and no password only from an elevated process, which has a full administrator token. From a process that isn't elevated, which has a token filtered by User Account Control, that registration is denied.
 
