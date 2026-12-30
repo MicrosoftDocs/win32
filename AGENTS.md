@@ -114,6 +114,7 @@ The GitHub Copilot cloud agent can use its default branch naming, such as `copil
 - **Title:** brief and imperative, such as "Clarify COM initialization requirements"
 - **Description:** include affected Learn URLs, what changed and why, the source of truth, relevant Windows/SDK versions, and **Other issues noticed**, if any
 - **Technical confirmation:** the requester verifies accuracy on the PR before docs review. Keep unresolved questions or release-sensitive content in a draft PR.
+- **Windows TLS stack:** documentation changes, including Schannel documentation, must always be reviewed by a human before publishing. Automated checks and AI reviews do not satisfy this requirement. Keep publication on hold until human review is complete and blocking feedback is resolved.
 - **Review:** request John Kennedy (`GrantMeStrength`) as reviewer when GitHub permits it. Don't attempt to send email or assume automatic CODEOWNERS assignment.
 - **Review routing:** follow `.github/PULL_REQUEST_TEMPLATE.md`. Its `#sign-off` comment requests review and merge; don't post it unless the requester authorizes that step.
 - **Urgent changes:** the requester emails jken@microsoft.com.
