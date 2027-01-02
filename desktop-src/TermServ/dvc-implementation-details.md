@@ -1,6 +1,6 @@
 ---
 title: DVC Implementation Details
-description: This section contains information about how to write a dynamic virtual channel (DVC) client module.
+description: Implement the client plug-in and server application for a dynamic virtual channel extension.
 ms.assetid: 338556d9-e9a7-4926-a09c-8e2ce1627467
 ms.tgt_platform: multiple
 ms.topic: reference
@@ -9,7 +9,11 @@ ms.date: 05/31/2018
 
 # DVC Implementation Details
 
-This section contains information about how to write a dynamic virtual channel (DVC) client module.
+This section describes how to implement the client plug-in and server application for a dynamic virtual channel (DVC) extension. Use this programming model for new third-party virtual channel extensions.
+
+The client plug-in creates a listener and handles incoming connections. The server application opens a channel with [WTSVirtualChannelOpenEx](/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelopenex), specifying **WTS_CHANNEL_OPTION_DYNAMIC** and the listener's endpoint name. See [DVC Server Module Example](dvc-server-component-example.md) for the server implementation.
+
+If you are updating an existing static virtual channel extension, see [Migrating a third-party extension from SVC to DVC](dynamic-virtual-channels.md#migrating-a-third-party-extension-from-svc-to-dvc).
 
 ## In this section
 
@@ -39,14 +43,14 @@ To establish a successful connection between two dynamic virtual channel (DVC) m
 [Accepting a Connection](accepting-a-connection.md)
 </dt> <dd>
 
-At some point in time, the dynamic virtual channel (DVC) client will request a connection to the DVC listener.
+The server requests a connection to the client listener, which accepts or rejects it.
 
 </dd> <dt>
 
 [Writing Data by Using a DVC Channel](writing-data-by-using-a-dvc-channel.md)
 </dt> <dd>
 
-Writing channel data by using a dynamic virtual channel (DVC) is symmetric for both the Remote Desktop Session Host (RD Session Host) server and the client.
+Writing channel data by using a dynamic virtual channel (DVC) is symmetric for both the Remote Desktop Session Host (RD Session Host) server and the client.
 
 </dd> <dt>
 
@@ -70,11 +74,3 @@ C++ code sample that shows how to create a Remote Desktop Connection (RDC) clien
 C++ code sample that shows how to create the server-side dynamic virtual channel (DVC) module.
 
 </dd> </dl>
-
- 
-
- 
-
-
-
-

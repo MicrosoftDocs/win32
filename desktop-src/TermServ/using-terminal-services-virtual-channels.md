@@ -1,6 +1,6 @@
 ---
 title: Using Remote Desktop Services virtual channels
-description: To implement a virtual channel, you provide the server and client modules of a virtual channel's application.
+description: Implement a third-party Remote Desktop Services extension with a dynamic virtual channel client plug-in and server application.
 ms.assetid: 3b378071-ebd6-47b0-8a9c-3e671505011a
 ms.tgt_platform: multiple
 ms.topic: concept-article
@@ -9,32 +9,41 @@ ms.date: 05/31/2018
 
 # Using Remote Desktop Services virtual channels
 
-To implement a virtual channel, you provide the server and client modules of a virtual channel's application. The server module can be a user-mode application or a kernel-mode driver. The client module must be a DLL.
+For new third-party virtual channel extensions, use [dynamic virtual channels](dynamic-virtual-channels.md) (DVC). A DVC extension consists of a client plug-in that listens for connections and a server application that opens a channel to the listener.
 
-For descriptions of these modules, see the following topics.
+## Implement a DVC extension
 
-## In this section
+1. Implement the client plug-in and callbacks described in [Writing a Client DVC Module](writing-a-client-dvc-component.md).
+2. Register the plug-in as described in [DVC plug-in registration](dvc-plug-in-registration.md), and create a listener as described in [Starting a DVC Listener](starting-a-dvc-listener.md).
+3. In the server application, open the listener's endpoint with [WTSVirtualChannelOpenEx](/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelopenex), specifying **WTS_CHANNEL_OPTION_DYNAMIC**. See [DVC Server Module Example](dvc-server-component-example.md).
+4. Implement data exchange and connection lifecycle handling, then test the extension with the clients and server versions you support.
+
+For the implementation topics and samples, see [DVC Implementation Details](dvc-implementation-details.md). For an existing SVC extension, see [Migrating a third-party extension from SVC to DVC](dynamic-virtual-channels.md#migrating-a-third-party-extension-from-svc-to-dvc).
+
+## Reference for existing SVC integrations
+
+The following topics describe the static virtual channel (SVC) programming model. Use them when maintaining existing SVC integrations, rather than as the starting point for a new third-party extension.
 
 <dl> <dt>
 
 [Virtual Channel Server Application](virtual-channel-server-application.md)
 </dt> <dd>
 
-The server module of an application that uses virtual channels must be a user-mode application running in a client session on the Remote Desktop Session Host (RD Session Host) server. Note that you must provide a method to start the server application.
+The server module of an application that uses virtual channels must be a user-mode application running in a client session on the Remote Desktop Session Host (RD Session Host) server. Note that you must provide a method to start the server application.
 
 </dd> <dt>
 
 [Virtual Channel Client DLL](virtual-channel-client-dll.md)
 </dt> <dd>
 
-The client of a virtual channels application is a DLL that is loaded during the Remote Desktop Services initialization on the client computer. The DLL must be registered on the client computer.
+The client of a static virtual channels application is a DLL that is loaded during the Remote Desktop Services initialization on the client computer. The DLL must be registered on the client computer.
 
 </dd> <dt>
 
 [Virtual Channel Client Registration](virtual-channel-client-registration.md)
 </dt> <dd>
 
-You must store the name of the client DLL in the registry.
+Registration of a client DLL for an existing SVC integration. For DVC extensions, use [DVC plug-in registration](dvc-plug-in-registration.md).
 
 </dd> <dt>
 
@@ -43,21 +52,6 @@ You must store the name of the client DLL in the registry.
 
 A remote control persistent virtual channel is not closed when a remote control connects or disconnects for the session connected to the client. Data will continue to be transmitted and received through this channel.
 
-</dd> <dt>
-
-[Dynamic Virtual Channels](dynamic-virtual-channels.md)
-</dt> <dd>
-
-Dynamic virtual channel (DVC) APIs extend the existing virtual channel APIs for Remote Desktop Services, known as static virtual channel (SVC) APIs.
-
 </dd> </dl>
 
-If you have enabled a virtual channel's application in your Remote Desktop Services deployment, you can also make the application available to client computers that access the RD Session Host server by means of the Remote Desktop ActiveX control. For more information, see [Using the Remote Desktop ActiveX Control with Virtual Channels](using-the-remote-desktop-activex-control-with-virtual-channels.md).
-
- 
-
- 
-
-
-
-
+For existing SVC integrations using the Remote Desktop ActiveX control, see [Using the Remote Desktop ActiveX Control with Virtual Channels](using-the-remote-desktop-activex-control-with-virtual-channels.md). For loading a DVC plug-in through the control, see [DVC plug-in registration](dvc-plug-in-registration.md).
